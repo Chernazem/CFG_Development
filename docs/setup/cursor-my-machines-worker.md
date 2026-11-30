@@ -61,21 +61,27 @@ powershell -NoProfile -File .\tools\scripts\install-tb-cursor-worker.ps1 `
 Либо только перезапуск, если CLI и задача уже есть:
 
 ```powershell
-# В tb-worker.env на контуре:
-# TB_WORKER_NAME=TB-PC
-# TB_WORKSPACE_ROOT=D:\Dev Projects\TB
-# TB_WORKER_DIR=D:\Dev Projects\TB
-# HTTPS_PROXY / HTTP_PROXY / ALL_PROXY / NO_PROXY — как на ноутбуке (см. раздел «Прокси»)
-Stop-ScheduledTask -TaskName TB-Cursor-Worker -ErrorAction SilentlyContinue
-Get-Process -Name node -ErrorAction SilentlyContinue |
-  Where-Object { $_.Path -like '*cursor-agent*' } |
-  Stop-Process -Force
-Start-ScheduledTask -TaskName TB-Cursor-Worker
+# Soft restart (без кнопки питания и без Stop-ScheduledTask — Stop может зависнуть на --wait):
+powershell -NoProfile -File "D:\Dev Projects\TB\tools\scripts\restart-tb-cursor-worker.ps1"
 ```
 
-Если задачи ещё нет — тот же `install-tb-cursor-worker.ps1`.
+Если задачи ещё нет — тот же `install-tb-cursor-worker.ps1` (ставит и `TB-Cursor-Worker`, и watchdog `TB-Cursor-Worker-Watchdog`).
 
-4. Проверка: [cursor.com/agents](https://cursor.com/agents) → **TB-PC**, workspace `D:\Dev Projects\TB`. Лог: `%USERPROFILE%\.cursor\tb-worker.log`.
+4. Проверка: [cursor.com/agents](https://cursor.com/agents) → **TB-PC**, workspace `D:\Dev Projects\TB`. Лог: `%USERPROFILE%\.cursor\tb-worker.log`. Agent stdout: `tb-worker-agent-out.log` (при рестарте ротируется в `tb-worker-agent-out.yyyyMMdd-HHmmss.log`).
+
+## Offline при включённом ПК (bridge zombie)
+
+Симптом: с ноутбука `POST /v1/agents/.../runs` → `startup_failed` / «machine is offline and may be asleep», Windows на TB-PC включена, интернет есть.
+
+Причина обычно не sleep и не «упала» задача: процесс `agent worker` жив (watchdog по PID зелёный), а long-lived bridge к `api2.cursor.sh` через `proxy-ext` мёртв. Жёсткая перезагрузка кнопкой питания поднимает worker заново, но это следствие, не фикс.
+
+Что делать:
+
+1. Soft restart: `tools/scripts/restart-tb-cursor-worker.ps1` (не power button).
+2. Диагностика: `tools/scripts/diag-tb-cursor-worker.ps1` → Desktop `tb-worker-diag.txt`.
+3. Смотреть хвост `%USERPROFILE%\.cursor\tb-worker-agent-out.log`: `Starting bridge… retryCount`, `Iterator was closed`, `authentication is invalid`.
+
+Автовосстановление: задача `TB-Cursor-Worker-Watchdog` каждые 5 минут (`%LOCALAPPDATA%\TB-autostart\watch-tb-cursor-worker.ps1`, канон в `tools/scripts/`; `install-tb-cursor-worker.ps1` копирует и регистрирует). Если PID нет — `Start-ScheduledTask`. Если PID есть, но в agent-out виден bridge-zombie (`retryCount` ≥ 3 без `Received frame` / `Private worker started` после, или auth invalid) — soft-kill worker-процессов + start (**не** `Stop-ScheduledTask`, cooldown 12 мин). Лог: `tb-worker-watchdog.log`.
 
 ## Постановка задач
 

@@ -140,7 +140,38 @@ Register-ScheduledTask -TaskName $taskName -Action $action -Trigger $trigger `
     -Settings $settings -Principal $principal -Force | Out-Null
 
 Write-Host "Scheduled task '$taskName' registered for logon of $($env:USERNAME)."
+
+# Watchdog: process missing OR bridge zombie (PID alive, API offline/asleep).
+# Durable copy under LocalAppData so overlay/apply of workspace cannot break the task path.
+$watchSrc = Join-Path $WorkspaceRoot 'tools\scripts\watch-tb-cursor-worker.ps1'
+if (-not (Test-Path -LiteralPath $watchSrc)) {
+    throw "Missing $watchSrc"
+}
+$autostartDir = Join-Path $env:LOCALAPPDATA 'TB-autostart'
+New-Item -ItemType Directory -Force -Path $autostartDir | Out-Null
+$watchDst = Join-Path $autostartDir 'watch-tb-cursor-worker.ps1'
+Copy-Item -LiteralPath $watchSrc -Destination $watchDst -Force
+Write-Host "Synced watchdog -> $watchDst"
+
+$watchTaskName = 'TB-Cursor-Worker-Watchdog'
+$watchArg = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$watchDst`""
+$watchAction = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument $watchArg
+# Every 5 minutes; StartWhenAvailable covers missed ticks after sleep/reboot.
+$watchTrigger = New-ScheduledTaskTrigger -Once -At (Get-Date).Date -RepetitionInterval (New-TimeSpan -Minutes 5) -RepetitionDuration (New-TimeSpan -Days 3650)
+$watchSettings = New-ScheduledTaskSettingsSet `
+    -AllowStartIfOnBatteries `
+    -DontStopIfGoingOnBatteries `
+    -StartWhenAvailable `
+    -ExecutionTimeLimit (New-TimeSpan -Minutes 5) `
+    -MultipleInstances IgnoreNew
+Register-ScheduledTask -TaskName $watchTaskName -Action $watchAction -Trigger $watchTrigger `
+    -Settings $watchSettings -Principal $principal -Force | Out-Null
+Write-Host "Scheduled task '$watchTaskName' registered (every 5 min, bridge-zombie aware)."
+
 Write-Host 'Starting worker once now (leave this window; it stays connected)...'
 Start-ScheduledTask -TaskName $taskName
+Start-ScheduledTask -TaskName $watchTaskName -ErrorAction SilentlyContinue
 Write-Host "Log: $(Join-Path $cursorDir 'tb-worker.log')"
+Write-Host "Watchdog log: $(Join-Path $cursorDir 'tb-worker-watchdog.log')"
+Write-Host 'Soft restart without reboot: tools\scripts\restart-tb-cursor-worker.ps1'
 Write-Host 'After reboot the worker should start with autologin. Check cursor.com/agents -> My Machines.'

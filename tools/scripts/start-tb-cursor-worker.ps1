@@ -142,9 +142,25 @@ Write-WorkerLog ("exec: `"$agentCmd`" " + ($agentArgs -join ' '))
 Set-Location -LiteralPath $workerDir
 
 # Capture mixed stdout/stderr; agent.cmd may emit UTF-16-ish console text.
+# Rotate previous agent-out (do not delete): hard reboot used to wipe evidence of bridge zombies.
 $outFile = Join-Path $logDir 'tb-worker-agent-out.log'
 if (Test-Path -LiteralPath $outFile) {
-    Remove-Item -LiteralPath $outFile -Force -ErrorAction SilentlyContinue
+    try {
+        $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+        $rotated = Join-Path $logDir ("tb-worker-agent-out.{0}.log" -f $stamp)
+        Move-Item -LiteralPath $outFile -Destination $rotated -Force
+        Write-WorkerLog ("rotated agent-out -> {0}" -f $rotated)
+        # Keep last 8 rotated logs.
+        Get-ChildItem -LiteralPath $logDir -Filter 'tb-worker-agent-out.*.log' -ErrorAction SilentlyContinue |
+            Sort-Object LastWriteTime -Descending |
+            Select-Object -Skip 8 |
+            ForEach-Object {
+                Remove-Item -LiteralPath $_.FullName -Force -ErrorAction SilentlyContinue
+            }
+    } catch {
+        Write-WorkerLog ("WARN rotate agent-out failed: " + $_.Exception.Message)
+        Remove-Item -LiteralPath $outFile -Force -ErrorAction SilentlyContinue
+    }
 }
 
 $argLine = ($agentArgs | ForEach-Object {
