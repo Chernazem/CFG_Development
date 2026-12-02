@@ -141,6 +141,41 @@ foreach ($d in $workerDirs) {
 Write-WorkerLog ("exec: `"$agentCmd`" " + ($agentArgs -join ' '))
 Set-Location -LiteralPath $workerDir
 
+# Wait until outbound proxy can reach Cursor API. Without this, agent exits in ~1s with
+# "Failed to reach the Cursor API / proxy ... reachable" and watchdog thrashes every 5 min
+# while TB-Cursor-Worker stays Ready (seen 2026-12-01 22:10 YEKT+.. overnight).
+function Test-CursorApiReachable {
+    param([string]$ProxyUrl)
+    $target = 'https://api2.cursor.sh/'
+    try {
+        if ($ProxyUrl) {
+            $code = & curl.exe -sS -m 20 -o NUL -w '%{http_code}' -x $ProxyUrl $target 2>$null
+        } else {
+            $code = & curl.exe -sS -m 20 -o NUL -w '%{http_code}' $target 2>$null
+        }
+        if ($LASTEXITCODE -ne 0) { return $false }
+        # 2xx/3xx/401/403/404 mean TCP/TLS/HTTP reached an endpoint (auth may still fail later).
+        return ($code -match '^(2\d\d|3\d\d|401|403|404)$')
+    } catch {
+        return $false
+    }
+}
+
+$preflightStarted = Get-Date
+$preflightAttempt = 0
+$preflightLimitMin = 90
+while (-not (Test-CursorApiReachable -ProxyUrl $proxyUrl)) {
+    $preflightAttempt++
+    $waited = [int]((Get-Date) - $preflightStarted).TotalSeconds
+    if ($waited -ge ($preflightLimitMin * 60)) {
+        Write-WorkerLog ("preflight GIVE UP after {0}s attempts={1} - proxy/API still unreachable" -f $waited, $preflightAttempt)
+        exit 1
+    }
+    Write-WorkerLog ("preflight WAIT attempt={0} waited={1}s - proxy/API not reachable yet" -f $preflightAttempt, $waited)
+    Start-Sleep -Seconds 15
+}
+Write-WorkerLog ("preflight ok attempt={0} api2.cursor.sh reachable waited={1}s" -f ([Math]::Max(1, $preflightAttempt)), [int]((Get-Date) - $preflightStarted).TotalSeconds)
+
 # Capture mixed stdout/stderr; agent.cmd may emit UTF-16-ish console text.
 # Rotate previous agent-out (do not delete): hard reboot used to wipe evidence of bridge zombies.
 $outFile = Join-Path $logDir 'tb-worker-agent-out.log'
@@ -150,10 +185,10 @@ if (Test-Path -LiteralPath $outFile) {
         $rotated = Join-Path $logDir ("tb-worker-agent-out.{0}.log" -f $stamp)
         Move-Item -LiteralPath $outFile -Destination $rotated -Force
         Write-WorkerLog ("rotated agent-out -> {0}" -f $rotated)
-        # Keep last 8 rotated logs.
+        # Keep last 20 rotated logs (proxy-down nights produce many short files).
         Get-ChildItem -LiteralPath $logDir -Filter 'tb-worker-agent-out.*.log' -ErrorAction SilentlyContinue |
             Sort-Object LastWriteTime -Descending |
-            Select-Object -Skip 8 |
+            Select-Object -Skip 20 |
             ForEach-Object {
                 Remove-Item -LiteralPath $_.FullName -Force -ErrorAction SilentlyContinue
             }

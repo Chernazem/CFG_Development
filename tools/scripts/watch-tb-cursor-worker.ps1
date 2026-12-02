@@ -101,6 +101,22 @@ function Get-BridgeHealth {
         return @{ Ok = $false; Reason = 'auth-invalid' }
     }
 
+    $frameHits = @($tail | Where-Object { $_ -match 'Received frame' }).Count
+    $closedHits = @($tail | Where-Object {
+            $_ -match 'Iterator was closed' -or
+            $_ -match 'state:\s*"closed"' -or
+            $_ -match 'Session state after connect.*closed'
+        }).Count
+    $proxyDown = @($tail | Where-Object {
+            $_ -match 'Failed to reach the Cursor API' -or
+            $_ -match 'proxy \(http://.*\) is reachable'
+        }).Count
+
+    # Proxy/API unreachable: agent exits in ~1s; start script should preflight-wait instead.
+    if ($proxyDown -gt 0 -and $frameHits -eq 0 -and $lastStartedIdx -lt 0) {
+        return @{ Ok = $false; Reason = 'proxy-unreachable' }
+    }
+
     # Bridge retry storm with no frames/start after the last attempt => zombie.
     if ($lastBridgeIdx -ge 0 -and $lastRetry -ge $bridgeRetryThreshold) {
         $progressAfter = ($lastFrameIdx -gt $lastBridgeIdx) -or ($lastStartedIdx -gt $lastBridgeIdx)
@@ -113,12 +129,6 @@ function Get-BridgeHealth {
     }
 
     # Tail dominated by closed/iterator failures and no recent frames.
-    $closedHits = @($tail | Where-Object {
-            $_ -match 'Iterator was closed' -or
-            $_ -match 'state:\s*"closed"' -or
-            $_ -match 'Session state after connect.*closed'
-        }).Count
-    $frameHits = @($tail | Where-Object { $_ -match 'Received frame' }).Count
     if ($closedHits -ge 8 -and $frameHits -eq 0 -and $lastRetry -ge 1) {
         return @{
             Ok     = $false
@@ -196,7 +206,13 @@ try {
 }
 
 if (-not ($nodeOk -or $launcherOk)) {
-    Write-WatchLog "worker missing - starting $taskName"
+    # Distinguish proxy-down thrash (start exits in ~1s) from true absence.
+    $tailHealth = Get-BridgeHealth
+    if ($tailHealth.Reason -eq 'proxy-unreachable') {
+        Write-WatchLog "worker missing after proxy-unreachable - starting $taskName (start script will preflight-wait)"
+    } else {
+        Write-WatchLog "worker missing - starting $taskName"
+    }
     [void](Start-WorkerTask)
     exit 0
 }

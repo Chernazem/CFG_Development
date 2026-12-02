@@ -83,6 +83,8 @@ powershell -NoProfile -File "D:\Dev Projects\TB\tools\scripts\restart-tb-cursor-
 
 Автовосстановление: задача `TB-Cursor-Worker-Watchdog` каждые 5 минут (`%LOCALAPPDATA%\TB-autostart\watch-tb-cursor-worker.ps1`, канон в `tools/scripts/`; `install-tb-cursor-worker.ps1` копирует и регистрирует). Если PID нет — `Start-ScheduledTask`. Если PID есть, но в agent-out виден bridge-zombie (`retryCount` ≥ 3 без `Received frame` / `Private worker started` после, или auth invalid) — soft-kill worker-процессов + start (**не** `Stop-ScheduledTask`, cooldown 12 мин). Лог: `tb-worker-watchdog.log`.
 
+`start-tb-cursor-worker.ps1` перед запуском agent делает **preflight** до 90 мин: `curl` на `api2.cursor.sh` через `HTTPS_PROXY`. Пока proxy/API недоступны — ждёт (лаунчер остаётся Running), а не падает за ~1 с с `Failed to reach the Cursor API` (иначе watchdog только крутит Start каждые 5 мин всю ночь, как 2026-12-01 22:10→06:55 MSK).
+
 ## Постановка задач
 
 - [cursor.com/agents](https://cursor.com/agents), среда `TB-PC` (весь workspace, не только TB.git).

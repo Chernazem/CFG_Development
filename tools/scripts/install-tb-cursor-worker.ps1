@@ -130,7 +130,7 @@ $trigger = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME
 $settings = New-ScheduledTaskSettingsSet `
     -AllowStartIfOnBatteries `
     -DontStopIfGoingOnBatteries `
-    -RestartCount 10 `
+    -RestartCount 999 `
     -RestartInterval (New-TimeSpan -Minutes 1) `
     -ExecutionTimeLimit ([TimeSpan]::Zero) `
     -StartWhenAvailable
@@ -152,6 +152,12 @@ New-Item -ItemType Directory -Force -Path $autostartDir | Out-Null
 $watchDst = Join-Path $autostartDir 'watch-tb-cursor-worker.ps1'
 Copy-Item -LiteralPath $watchSrc -Destination $watchDst -Force
 Write-Host "Synced watchdog -> $watchDst"
+# Mirror start/restart too (legacy tasks may still point at LocalAppData).
+Copy-Item -LiteralPath $startScript -Destination (Join-Path $autostartDir 'start-tb-cursor-worker.ps1') -Force
+$restartSrc = Join-Path $WorkspaceRoot 'tools\scripts\restart-tb-cursor-worker.ps1'
+if (Test-Path -LiteralPath $restartSrc) {
+    Copy-Item -LiteralPath $restartSrc -Destination (Join-Path $autostartDir 'restart-tb-cursor-worker.ps1') -Force
+}
 
 $watchTaskName = 'TB-Cursor-Worker-Watchdog'
 $watchArg = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$watchDst`""
