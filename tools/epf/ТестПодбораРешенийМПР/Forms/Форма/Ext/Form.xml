@@ -210,6 +210,30 @@
 			<ContextMenu name="ТекстКонтекстноеМеню" id="94"/>
 			<ExtendedTooltip name="ТекстРасширеннаяПодсказка" id="95"/>
 		</InputField>
+		<InputField name="JSONЗапроса" id="96">
+			<DataPath>JSONЗапроса</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Тот же состав полей, что уходит в сервис. Подпись ссылок на файлы БКИ модуль ставит при отправке ещё раз, поэтому адреса в этом тексте и в отправленном пакете могут отличаться.</v8:content>
+				</v8:item>
+			</ToolTip>
+			<AutoMaxHeight>false</AutoMaxHeight>
+			<MaxHeight>12</MaxHeight>
+			<MultiLine>true</MultiLine>
+			<ContextMenu name="JSONЗапросаКонтекстноеМеню" id="97"/>
+			<ExtendedTooltip name="JSONЗапросаРасширеннаяПодсказка" id="98"/>
+		</InputField>
+		<InputField name="JSONОтвета" id="99">
+			<DataPath>JSONОтвета</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<AutoMaxHeight>false</AutoMaxHeight>
+			<MaxHeight>12</MaxHeight>
+			<MultiLine>true</MultiLine>
+			<ContextMenu name="JSONОтветаКонтекстноеМеню" id="100"/>
+			<ExtendedTooltip name="JSONОтветаРасширеннаяПодсказка" id="101"/>
+		</InputField>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="Объект" id="1">
@@ -607,6 +631,36 @@
 				<v8:item>
 					<v8:lang>ru</v8:lang>
 					<v8:content>Результат</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="JSONЗапроса" id="31">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>JSON запроса</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="JSONОтвета" id="32">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>JSON ответа</v8:content>
 				</v8:item>
 			</Title>
 			<Type>
