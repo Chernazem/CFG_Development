@@ -1,0 +1,668 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<ChildItems>
+			<Button name="ФормаПроверитьИзБазы" id="1">
+				<Type>CommandBarButton</Type>
+				<DefaultButton>true</DefaultButton>
+				<CommandName>Form.Command.ПроверитьИзБазы</CommandName>
+				<ExtendedTooltip name="ФормаПроверитьИзБазыРасширеннаяПодсказка" id="2"/>
+			</Button>
+			<Button name="ФормаПроверитьГенерацию" id="3">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ПроверитьГенерацию</CommandName>
+				<ExtendedTooltip name="ФормаПроверитьГенерациюРасширеннаяПодсказка" id="4"/>
+			</Button>
+			<Button name="ФормаОбновитьОтвет" id="5">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.ОбновитьОтвет</CommandName>
+				<ExtendedTooltip name="ФормаОбновитьОтветРасширеннаяПодсказка" id="6"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<LabelDecoration name="Пояснение" id="7">
+			<Title formatted="false">
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Запрос уходит сразу в модуль подбора. Предзаявку проводить не нужно: выберите сценарий и нажмите проверку. Ответ сервиса читается кнопкой «Обновить ответ».</v8:content>
+				</v8:item>
+			</Title>
+			<ContextMenu name="ПояснениеКонтекстноеМеню" id="8"/>
+			<ExtendedTooltip name="ПояснениеРасширеннаяПодсказка" id="9"/>
+		</LabelDecoration>
+		<InputField name="ВидПроверки" id="10">
+			<DataPath>ВидПроверки</DataPath>
+			<DropListButton>true</DropListButton>
+			<ChoiceButton>false</ChoiceButton>
+			<ListChoiceMode>true</ListChoiceMode>
+			<ContextMenu name="ВидПроверкиКонтекстноеМеню" id="11"/>
+			<ExtendedTooltip name="ВидПроверкиРасширеннаяПодсказка" id="12"/>
+			<Events>
+				<Event name="OnChange">ВидПроверкиПриИзменении</Event>
+			</Events>
+		</InputField>
+		<InputField name="ВариантПроверки" id="13">
+			<DataPath>ВариантПроверки</DataPath>
+			<DropListButton>true</DropListButton>
+			<ChoiceButton>false</ChoiceButton>
+			<ListChoiceMode>true</ListChoiceMode>
+			<ContextMenu name="ВариантПроверкиКонтекстноеМеню" id="14"/>
+			<ExtendedTooltip name="ВариантПроверкиРасширеннаяПодсказка" id="15"/>
+			<Events>
+				<Event name="OnChange">ВариантПроверкиПриИзменении</Event>
+			</Events>
+		</InputField>
+		<LabelField name="Подсказка" id="16">
+			<DataPath>Подсказка</DataPath>
+			<TitleLocation>None</TitleLocation>
+			<AutoMaxHeight>false</AutoMaxHeight>
+			<MaxHeight>4</MaxHeight>
+			<ContextMenu name="ПодсказкаКонтекстноеМеню" id="17"/>
+			<ExtendedTooltip name="ПодсказкаРасширеннаяПодсказка" id="18"/>
+		</LabelField>
+		<InputField name="Контрагент" id="19">
+			<DataPath>Контрагент</DataPath>
+			<ContextMenu name="КонтрагентКонтекстноеМеню" id="20"/>
+			<ExtendedTooltip name="КонтрагентРасширеннаяПодсказка" id="21"/>
+		</InputField>
+		<UsualGroup name="ГруппаДанные" id="22">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Данные запроса</v8:content>
+				</v8:item>
+			</Title>
+			<Behavior>Collapsible</Behavior>
+			<Collapsed>true</Collapsed>
+			<ExtendedTooltip name="ГруппаДанныеРасширеннаяПодсказка" id="23"/>
+			<ChildItems>
+				<InputField name="Организация" id="24">
+					<DataPath>Организация</DataPath>
+					<ContextMenu name="ОрганизацияКонтекстноеМеню" id="25"/>
+					<ExtendedTooltip name="ОрганизацияРасширеннаяПодсказка" id="26"/>
+				</InputField>
+				<InputField name="КонтрагентФамилия" id="27">
+					<DataPath>КонтрагентФамилия</DataPath>
+					<ContextMenu name="КонтрагентФамилияКонтекстноеМеню" id="28"/>
+					<ExtendedTooltip name="КонтрагентФамилияРасширеннаяПодсказка" id="29"/>
+				</InputField>
+				<InputField name="КонтрагентИмя" id="30">
+					<DataPath>КонтрагентИмя</DataPath>
+					<ContextMenu name="КонтрагентИмяКонтекстноеМеню" id="31"/>
+					<ExtendedTooltip name="КонтрагентИмяРасширеннаяПодсказка" id="32"/>
+				</InputField>
+				<InputField name="КонтрагентОтчество" id="33">
+					<DataPath>КонтрагентОтчество</DataPath>
+					<ContextMenu name="КонтрагентОтчествоКонтекстноеМеню" id="34"/>
+					<ExtendedTooltip name="КонтрагентОтчествоРасширеннаяПодсказка" id="35"/>
+				</InputField>
+				<InputField name="КонтрагентДатаРождения" id="36">
+					<DataPath>КонтрагентДатаРождения</DataPath>
+					<ContextMenu name="КонтрагентДатаРожденияКонтекстноеМеню" id="37"/>
+					<ExtendedTooltip name="КонтрагентДатаРожденияРасширеннаяПодсказка" id="38"/>
+				</InputField>
+				<InputField name="КонтрагентМестоРождения" id="39">
+					<DataPath>КонтрагентМестоРождения</DataPath>
+					<ContextMenu name="КонтрагентМестоРожденияКонтекстноеМеню" id="40"/>
+					<ExtendedTooltip name="КонтрагентМестоРожденияРасширеннаяПодсказка" id="41"/>
+				</InputField>
+				<InputField name="КонтрагентИНН" id="42">
+					<DataPath>КонтрагентИНН</DataPath>
+					<ContextMenu name="КонтрагентИННКонтекстноеМеню" id="43"/>
+					<ExtendedTooltip name="КонтрагентИННРасширеннаяПодсказка" id="44"/>
+				</InputField>
+				<InputField name="ПаспортСерия" id="45">
+					<DataPath>ПаспортСерия</DataPath>
+					<ContextMenu name="ПаспортСерияКонтекстноеМеню" id="46"/>
+					<ExtendedTooltip name="ПаспортСерияРасширеннаяПодсказка" id="47"/>
+				</InputField>
+				<InputField name="ПаспортНомер" id="48">
+					<DataPath>ПаспортНомер</DataPath>
+					<ContextMenu name="ПаспортНомерКонтекстноеМеню" id="49"/>
+					<ExtendedTooltip name="ПаспортНомерРасширеннаяПодсказка" id="50"/>
+				</InputField>
+				<InputField name="ПаспортДатаВыдачи" id="51">
+					<DataPath>ПаспортДатаВыдачи</DataPath>
+					<ContextMenu name="ПаспортДатаВыдачиКонтекстноеМеню" id="52"/>
+					<ExtendedTooltip name="ПаспортДатаВыдачиРасширеннаяПодсказка" id="53"/>
+				</InputField>
+				<InputField name="ПаспортКемВыдан" id="54">
+					<DataPath>ПаспортКемВыдан</DataPath>
+					<ContextMenu name="ПаспортКемВыданКонтекстноеМеню" id="55"/>
+					<ExtendedTooltip name="ПаспортКемВыданРасширеннаяПодсказка" id="56"/>
+				</InputField>
+				<InputField name="ПаспортКодПодразделения" id="57">
+					<DataPath>ПаспортКодПодразделения</DataPath>
+					<ContextMenu name="ПаспортКодПодразделенияКонтекстноеМеню" id="58"/>
+					<ExtendedTooltip name="ПаспортКодПодразделенияРасширеннаяПодсказка" id="59"/>
+				</InputField>
+				<InputField name="Доход" id="60">
+					<DataPath>Доход</DataPath>
+					<ContextMenu name="ДоходКонтекстноеМеню" id="61"/>
+					<ExtendedTooltip name="ДоходРасширеннаяПодсказка" id="62"/>
+				</InputField>
+				<InputField name="ПоказательДолговойНагрузки" id="63">
+					<DataPath>ПоказательДолговойНагрузки</DataPath>
+					<ContextMenu name="ПоказательДолговойНагрузкиКонтекстноеМеню" id="64"/>
+					<ExtendedTooltip name="ПоказательДолговойНагрузкиРасширеннаяПодсказка" id="65"/>
+				</InputField>
+				<InputField name="СреднемесячныйПлатежПоКредиту" id="66">
+					<DataPath>СреднемесячныйПлатежПоКредиту</DataPath>
+					<ContextMenu name="СреднемесячныйПлатежПоКредитуКонтекстноеМеню" id="67"/>
+					<ExtendedTooltip name="СреднемесячныйПлатежПоКредитуРасширеннаяПодсказка" id="68"/>
+				</InputField>
+				<CheckBoxField name="АвтоПодходитПодАвтозайм" id="69">
+					<DataPath>АвтоПодходитПодАвтозайм</DataPath>
+					<TitleLocation>Right</TitleLocation>
+					<ContextMenu name="АвтоПодходитПодАвтозаймКонтекстноеМеню" id="70"/>
+					<ExtendedTooltip name="АвтоПодходитПодАвтозаймРасширеннаяПодсказка" id="71"/>
+				</CheckBoxField>
+				<CheckBoxField name="ПередаватьПризнакМПЛ" id="72">
+					<DataPath>ПередаватьПризнакМПЛ</DataPath>
+					<TitleLocation>Right</TitleLocation>
+					<ContextMenu name="ПередаватьПризнакМПЛКонтекстноеМеню" id="73"/>
+					<ExtendedTooltip name="ПередаватьПризнакМПЛРасширеннаяПодсказка" id="74"/>
+				</CheckBoxField>
+				<CheckBoxField name="ПризнакУспешногоПрохожденияПроверкиМПЛ" id="75">
+					<DataPath>ПризнакУспешногоПрохожденияПроверкиМПЛ</DataPath>
+					<TitleLocation>Right</TitleLocation>
+					<ContextMenu name="ПризнакУспешногоПрохожденияПроверкиМПЛКонтекстноеМеню" id="76"/>
+					<ExtendedTooltip name="ПризнакУспешногоПрохожденияПроверкиМПЛРасширеннаяПодсказка" id="77"/>
+				</CheckBoxField>
+				<InputField name="ОтветБКИСреднемесячныйПлатежПоставщик" id="78">
+					<DataPath>ОтветБКИСреднемесячныйПлатежПоставщик</DataPath>
+					<ContextMenu name="ОтветБКИСреднемесячныйПлатежПоставщикКонтекстноеМеню" id="79"/>
+					<ExtendedTooltip name="ОтветБКИСреднемесячныйПлатежПоставщикРасширеннаяПодсказка" id="80"/>
+				</InputField>
+				<InputField name="ОтветБКИСреднемесячныйПлатежПрисоединенныйФайл" id="81">
+					<DataPath>ОтветБКИСреднемесячныйПлатежПрисоединенныйФайл</DataPath>
+					<ContextMenu name="ОтветБКИСреднемесячныйПлатежПрисоединенныйФайлКонтекстноеМеню" id="82"/>
+					<ExtendedTooltip name="ОтветБКИСреднемесячныйПлатежПрисоединенныйФайлРасширеннаяПодсказка" id="83"/>
+				</InputField>
+				<InputField name="ОтветБКИКредитныйОтчетИСкоринговыйБаллПоставщик" id="84">
+					<DataPath>ОтветБКИКредитныйОтчетИСкоринговыйБаллПоставщик</DataPath>
+					<ContextMenu name="ОтветБКИКредитныйОтчетИСкоринговыйБаллПоставщикКонтекстноеМеню" id="85"/>
+					<ExtendedTooltip name="ОтветБКИКредитныйОтчетИСкоринговыйБаллПоставщикРасширеннаяПодсказка" id="86"/>
+				</InputField>
+				<InputField name="ОтветБКИКредитныйОтчетИСкоринговыйБаллПрисоединенныйФайл" id="87">
+					<DataPath>ОтветБКИКредитныйОтчетИСкоринговыйБаллПрисоединенныйФайл</DataPath>
+					<ContextMenu name="ОтветБКИКредитныйОтчетИСкоринговыйБаллПрисоединенныйФайлКонтекстноеМеню" id="88"/>
+					<ExtendedTooltip name="ОтветБКИКредитныйОтчетИСкоринговыйБаллПрисоединенныйФайлРасширеннаяПодсказка" id="89"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<InputField name="ИдентификаторЗапроса" id="90">
+			<DataPath>ИдентификаторЗапроса</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<ContextMenu name="ИдентификаторЗапросаКонтекстноеМеню" id="91"/>
+			<ExtendedTooltip name="ИдентификаторЗапросаРасширеннаяПодсказка" id="92"/>
+		</InputField>
+		<InputField name="Текст" id="93">
+			<DataPath>Текст</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<AutoMaxHeight>false</AutoMaxHeight>
+			<MaxHeight>16</MaxHeight>
+			<MultiLine>true</MultiLine>
+			<ContextMenu name="ТекстКонтекстноеМеню" id="94"/>
+			<ExtendedTooltip name="ТекстРасширеннаяПодсказка" id="95"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:ExternalDataProcessorObject.ТестПодбораРешенийМПР</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="ВидПроверки" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сценарий</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>40</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ВариантПроверки" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вариант</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>20</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="Подсказка" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подсказка</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="Контрагент" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Клиент</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.Контрагенты</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="Организация" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Организация</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.Организации</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="КонтрагентФамилия" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Фамилия</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>100</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="КонтрагентИмя" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Имя</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>100</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="КонтрагентОтчество" id="9">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отчество</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>100</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="КонтрагентДатаРождения" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дата рождения</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:dateTime</v8:Type>
+				<v8:DateQualifiers>
+					<v8:DateFractions>Date</v8:DateFractions>
+				</v8:DateQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="КонтрагентМестоРождения" id="11">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Место рождения</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>200</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="КонтрагентИНН" id="12">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ИНН</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>12</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ПаспортСерия" id="13">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Серия паспорта</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>10</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ПаспортНомер" id="14">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Номер паспорта</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>10</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ПаспортДатаВыдачи" id="15">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дата выдачи</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:dateTime</v8:Type>
+				<v8:DateQualifiers>
+					<v8:DateFractions>Date</v8:DateFractions>
+				</v8:DateQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ПаспортКемВыдан" id="16">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Кем выдан</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>200</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ПаспортКодПодразделения" id="17">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Код подразделения</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>15</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="Доход" id="18">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Доход</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>15</v8:Digits>
+					<v8:FractionDigits>2</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ПоказательДолговойНагрузки" id="19">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ПДН</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>2</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="СреднемесячныйПлатежПоКредиту" id="20">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Среднемесячный платёж</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>15</v8:Digits>
+					<v8:FractionDigits>2</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="АвтоПодходитПодАвтозайм" id="21">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Авто подходит под автозайм</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ПередаватьПризнакМПЛ" id="22">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Передавать признак МПЛ</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ПризнакУспешногоПрохожденияПроверкиМПЛ" id="23">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Проверка МПЛ пройдена</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ОтветБКИСреднемесячныйПлатежПоставщик" id="24">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Поставщик файла платежа</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.ПоставщикиБКИ</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ОтветБКИСреднемесячныйПлатежПрисоединенныйФайл" id="25">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Файл среднемесячного платежа</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.ОтветНБКИПрисоединенныеФайлы</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ОтветБКИКредитныйОтчетИСкоринговыйБаллПоставщик" id="26">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Поставщик файла отчёта</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.ПоставщикиБКИ</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ОтветБКИКредитныйОтчетИСкоринговыйБаллПрисоединенныйФайл" id="27">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Файл кредитного отчёта</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.ОтветНБКИПрисоединенныеФайлы</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ИдентификаторЗапроса" id="28">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Идентификатор запроса</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>36</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ДатаОтправки" id="29">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дата отправки</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:dateTime</v8:Type>
+				<v8:DateQualifiers>
+					<v8:DateFractions>DateTime</v8:DateFractions>
+				</v8:DateQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="Текст" id="30">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Результат</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ПроверитьИзБазы" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Проверить на клиенте из базы</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подставить клиента, файлы БКИ и отправить запрос</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПроверитьИзБазы</Action>
+		</Command>
+		<Command name="ПроверитьГенерацию" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Проверить на новом клиенте</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сгенерировать паспорт и отправить запрос</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПроверитьГенерацию</Action>
+		</Command>
+		<Command name="ОбновитьОтвет" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Обновить ответ</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Показать состояние запроса и подобранные решения</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОбновитьОтвет</Action>
+		</Command>
+	</Commands>
+</Form>
