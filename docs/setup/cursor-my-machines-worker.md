@@ -83,7 +83,11 @@ powershell -NoProfile -File "D:\Dev Projects\TB\tools\scripts\restart-tb-cursor-
 
 Автовосстановление: задача `TB-Cursor-Worker-Watchdog` каждые 5 минут (`%LOCALAPPDATA%\TB-autostart\watch-tb-cursor-worker.ps1`, канон в `tools/scripts/`; `install-tb-cursor-worker.ps1` копирует и регистрирует). Если PID нет — `Start-ScheduledTask`. Если PID есть, но в agent-out виден bridge-zombie (`retryCount` ≥ 3 без `Received frame` / `Private worker started` после, или auth invalid) — soft-kill worker-процессов + start (**не** `Stop-ScheduledTask`, cooldown 12 мин). Лог: `tb-worker-watchdog.log`.
 
-`start-tb-cursor-worker.ps1` перед запуском agent делает **preflight** до 90 мин: `curl` на `api2.cursor.sh` через `HTTPS_PROXY`. Пока proxy/API недоступны — ждёт (лаунчер остаётся Running), а не падает за ~1 с с `Failed to reach the Cursor API` (иначе watchdog только крутит Start каждые 5 мин всю ночь, как 2026-12-01 22:10→06:55 MSK).
+`start-tb-cursor-worker.ps1`:
+
+- **preflight** до 90 мин (`curl` api2 через `HTTPS_PROXY`);
+- **вечный retry-loop** внутри задачи (лаунчер остаётся Running): после `auth-invalid` / proxy fail / любом exit — backoff 30–60 с и новый запуск;
+- лог каждого запуска в **уникальный** `tb-worker-agent-out.run.*.log` (не общий файл с exclusive lock). Иначе после `Your authentication is invalid` хвост держит handle → rotate/start падают 1+ час (`WARN rotate agent-out failed` / `ReadAllBytes` locked), как 2026-12-02 08:00–09:35 MSK.
 
 ## Постановка задач
 

@@ -161,68 +161,131 @@ function Test-CursorApiReachable {
     }
 }
 
-$preflightStarted = Get-Date
-$preflightAttempt = 0
-$preflightLimitMin = 90
-while (-not (Test-CursorApiReachable -ProxyUrl $proxyUrl)) {
-    $preflightAttempt++
-    $waited = [int]((Get-Date) - $preflightStarted).TotalSeconds
-    if ($waited -ge ($preflightLimitMin * 60)) {
-        Write-WorkerLog ("preflight GIVE UP after {0}s attempts={1} - proxy/API still unreachable" -f $waited, $preflightAttempt)
-        exit 1
-    }
-    Write-WorkerLog ("preflight WAIT attempt={0} waited={1}s - proxy/API not reachable yet" -f $preflightAttempt, $waited)
-    Start-Sleep -Seconds 15
-}
-Write-WorkerLog ("preflight ok attempt={0} api2.cursor.sh reachable waited={1}s" -f ([Math]::Max(1, $preflightAttempt)), [int]((Get-Date) - $preflightStarted).TotalSeconds)
-
-# Capture mixed stdout/stderr; agent.cmd may emit UTF-16-ish console text.
-# Rotate previous agent-out (do not delete): hard reboot used to wipe evidence of bridge zombies.
-$outFile = Join-Path $logDir 'tb-worker-agent-out.log'
-if (Test-Path -LiteralPath $outFile) {
+function Read-AgentOutText {
+    param([string]$Path)
+    if (-not (Test-Path -LiteralPath $Path)) { return '' }
+    $fs = $null
     try {
-        $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
-        $rotated = Join-Path $logDir ("tb-worker-agent-out.{0}.log" -f $stamp)
-        Move-Item -LiteralPath $outFile -Destination $rotated -Force
-        Write-WorkerLog ("rotated agent-out -> {0}" -f $rotated)
-        # Keep last 20 rotated logs (proxy-down nights produce many short files).
-        Get-ChildItem -LiteralPath $logDir -Filter 'tb-worker-agent-out.*.log' -ErrorAction SilentlyContinue |
-            Sort-Object LastWriteTime -Descending |
-            Select-Object -Skip 20 |
-            ForEach-Object {
-                Remove-Item -LiteralPath $_.FullName -Force -ErrorAction SilentlyContinue
-            }
+        $fs = [IO.File]::Open($Path, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::ReadWrite)
+        $len = [int]$fs.Length
+        if ($len -le 0) { return '' }
+        $raw = New-Object byte[] $len
+        $read = $fs.Read($raw, 0, $len)
+        if ($read -le 0) { return '' }
+        if ($read -ge 2 -and $raw[1] -eq 0) {
+            return [Text.Encoding]::Unicode.GetString($raw, 0, $read)
+        }
+        return [Text.Encoding]::UTF8.GetString($raw, 0, $read)
     } catch {
-        Write-WorkerLog ("WARN rotate agent-out failed: " + $_.Exception.Message)
-        Remove-Item -LiteralPath $outFile -Force -ErrorAction SilentlyContinue
+        Write-WorkerLog ("WARN read agent-out: " + $_.Exception.Message)
+        return ''
+    } finally {
+        if ($fs) { $fs.Dispose() }
+    }
+}
+
+function Invoke-CursorPreflight {
+    $preflightStarted = Get-Date
+    $preflightAttempt = 0
+    $preflightLimitMin = 90
+    while (-not (Test-CursorApiReachable -ProxyUrl $proxyUrl)) {
+        $preflightAttempt++
+        $waited = [int]((Get-Date) - $preflightStarted).TotalSeconds
+        if ($waited -ge ($preflightLimitMin * 60)) {
+            Write-WorkerLog ("preflight GIVE UP after {0}s attempts={1} - proxy/API still unreachable" -f $waited, $preflightAttempt)
+            return $false
+        }
+        Write-WorkerLog ("preflight WAIT attempt={0} waited={1}s - proxy/API not reachable yet" -f $preflightAttempt, $waited)
+        Start-Sleep -Seconds 15
+    }
+    Write-WorkerLog ("preflight ok attempt={0} api2.cursor.sh reachable waited={1}s" -f ([Math]::Max(1, $preflightAttempt)), [int]((Get-Date) - $preflightStarted).TotalSeconds)
+    return $true
+}
+
+function Clear-StaleAgentOutHolders {
+    # Orphan cmd/node holding tb-worker-agent-out.log blocks rotate and next redirect (2026-12-02 08:00-09:35).
+    try {
+        $procs = Get-CimInstance Win32_Process -ErrorAction SilentlyContinue
+        foreach ($p in $procs) {
+            if (-not $p.CommandLine) { continue }
+            $cmdLine = $p.CommandLine
+            $holdsLog = ($cmdLine -match 'tb-worker-agent-out\.log')
+            $isWorker =
+                ($cmdLine -match 'cursor-agent' -and $cmdLine -match 'worker start') -or
+                ($cmdLine -match 'worker start' -and $cmdLine -match 'TB-PC')
+            if (-not ($holdsLog -or $isWorker)) { continue }
+            # Do not kill our own powershell launcher tree by path alone; only clear other worker/cmd holders.
+            if ($p.ProcessId -eq $PID) { continue }
+            if ($cmdLine -match 'start-tb-cursor-worker\.ps1') { continue }
+            try {
+                Stop-Process -Id $p.ProcessId -Force -ErrorAction SilentlyContinue
+                Write-WorkerLog ("cleared stale pid=$($p.ProcessId)")
+            } catch { }
+        }
+    } catch {
+        Write-WorkerLog ("WARN clear stale: " + $_.Exception.Message)
     }
 }
 
 $argLine = ($agentArgs | ForEach-Object {
         if ($_ -match '[\s"]') { '"' + ($_ -replace '"', '\"') + '"' } else { $_ }
     }) -join ' '
-
 $cmd = "`"$agentCmd`" $argLine"
-cmd.exe /c "$cmd > `"$outFile`" 2>&1"
-$exitCode = $LASTEXITCODE
-Write-WorkerLog ("agent exited code=$exitCode out=$outFile")
-if (Test-Path -LiteralPath $outFile) {
-    try {
-        $raw = [IO.File]::ReadAllBytes($outFile)
-        $text = $null
-        if ($raw.Length -ge 2 -and $raw[1] -eq 0) {
-            $text = [Text.Encoding]::Unicode.GetString($raw)
-        } else {
-            $text = [Text.Encoding]::UTF8.GetString($raw)
-        }
-        foreach ($line in ($text -split "`r?`n")) {
-            if ($line.Trim().Length -gt 0) {
-                Write-WorkerLog ('agent: ' + $line.Trim())
-            }
-        }
-    } catch {
-        Write-WorkerLog ("WARN could not decode agent out: " + $_.Exception.Message)
-    }
-}
+$latestOut = Join-Path $logDir 'tb-worker-agent-out.log'
 
-exit $exitCode
+# Keep this scheduled-task process Running forever: preflight + unique run logs + retry.
+# Unique run files avoid the lock that blocked recovery after auth-invalid (2026-12-02 morning).
+$loop = 0
+while ($true) {
+    $loop++
+    if (-not (Invoke-CursorPreflight)) {
+        Write-WorkerLog 'retry after preflight give-up in 60s'
+        Start-Sleep -Seconds 60
+        continue
+    }
+
+    Clear-StaleAgentOutHolders
+    Start-Sleep -Seconds 2
+
+    $stamp = Get-Date -Format 'yyyyMMdd-HHmmss-fff'
+    $runOut = Join-Path $logDir ("tb-worker-agent-out.run.{0}.log" -f $stamp)
+    Write-WorkerLog ("agent run loop={0} out={1}" -f $loop, $runOut)
+
+    cmd.exe /c "$cmd > `"$runOut`" 2>&1"
+    $exitCode = $LASTEXITCODE
+    Write-WorkerLog ("agent exited code=$exitCode loop=$loop out=$runOut")
+
+    $text = Read-AgentOutText -Path $runOut
+    foreach ($line in ($text -split "`r?`n")) {
+        if ($line.Trim().Length -gt 0) {
+            Write-WorkerLog ('agent: ' + $line.Trim())
+        }
+    }
+
+    # Publish latest pointer (copy, never require exclusive lock on previous latest).
+    try {
+        Copy-Item -LiteralPath $runOut -Destination $latestOut -Force -ErrorAction Stop
+    } catch {
+        Write-WorkerLog ("WARN publish latest agent-out: " + $_.Exception.Message)
+    }
+
+    # Prune old run/rotated logs (keep 30).
+    Get-ChildItem -LiteralPath $logDir -Filter 'tb-worker-agent-out*.log' -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -ne 'tb-worker-agent-out.log' } |
+        Sort-Object LastWriteTime -Descending |
+        Select-Object -Skip 30 |
+        ForEach-Object {
+            Remove-Item -LiteralPath $_.FullName -Force -ErrorAction SilentlyContinue
+        }
+
+    $reason = 'exit'
+    if ($text -match 'authentication is invalid') { $reason = 'auth-invalid' }
+    elseif ($text -match 'Failed to reach the Cursor API') { $reason = 'proxy-unreachable' }
+    elseif ($exitCode -eq 0) { $reason = 'clean-exit' }
+
+    $backoff = 30
+    if ($reason -eq 'auth-invalid') { $backoff = 60 }
+    if ($reason -eq 'proxy-unreachable') { $backoff = 45 }
+    Write-WorkerLog ("agent ended reason=$reason; retry in ${backoff}s (keep TB-PC worker online)")
+    Start-Sleep -Seconds $backoff
+}
