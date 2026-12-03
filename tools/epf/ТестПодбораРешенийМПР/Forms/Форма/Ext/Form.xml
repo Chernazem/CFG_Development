@@ -28,7 +28,7 @@
 			<Title formatted="false">
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Запрос уходит сразу в модуль подбора. Предзаявку проводить не нужно: выберите сценарий и нажмите проверку. Кнопка «Обновить ответ» сама забирает сообщение из очереди ответов.</v8:content>
+					<v8:content>Запрос уходит сразу в модуль подбора. Предзаявку проводить не нужно: выберите сценарий и нажмите проверку. «Обновить ответ» забирает сообщение из очереди. Если его уже забрал слушатель, JSON берётся из расширения сохранения ответа.</v8:content>
 				</v8:item>
 			</Title>
 			<ContextMenu name="ПояснениеКонтекстноеМеню" id="8"/>
@@ -228,6 +228,12 @@
 		<InputField name="JSONОтвета" id="99">
 			<DataPath>JSONОтвета</DataPath>
 			<ReadOnly>true</ReadOnly>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Полное тело ответа. Если очередь уже пуста, текст берётся из расширения «Сохранение JSON ответа подбора решений».</v8:content>
+				</v8:item>
+			</ToolTip>
 			<AutoMaxHeight>false</AutoMaxHeight>
 			<MaxHeight>12</MaxHeight>
 			<MultiLine>true</MultiLine>
@@ -713,7 +719,7 @@
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Забрать ответ из очереди и показать подобранные решения</v8:content>
+					<v8:content>Забрать ответ из очереди или показать JSON, сохранённый расширением</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>ОбновитьОтвет</Action>
