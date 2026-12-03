@@ -28,7 +28,7 @@
 			<Title formatted="false">
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Запрос уходит сразу в модуль подбора. Предзаявку проводить не нужно: выберите сценарий и нажмите проверку. «Обновить ответ» забирает сообщение из очереди. Если его уже забрал слушатель, JSON берётся из расширения сохранения ответа.</v8:content>
+					<v8:content>Запрос уходит сразу в модуль подбора. Предзаявку проводить не нужно: выберите сценарий и нажмите проверку. В идентификатор можно вставить запрос из предзаявки и нажать «Обновить ответ». Если сообщение уже забрал слушатель, JSON берётся из расширения сохранения ответа.</v8:content>
 				</v8:item>
 			</Title>
 			<ContextMenu name="ПояснениеКонтекстноеМеню" id="8"/>
@@ -197,7 +197,12 @@
 		</UsualGroup>
 		<InputField name="ИдентификаторЗапроса" id="90">
 			<DataPath>ИдентификаторЗапроса</DataPath>
-			<ReadOnly>true</ReadOnly>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Можно вставить идентификатор запроса из предзаявки и нажать «Обновить ответ».</v8:content>
+				</v8:item>
+			</ToolTip>
 			<ContextMenu name="ИдентификаторЗапросаКонтекстноеМеню" id="91"/>
 			<ExtendedTooltip name="ИдентификаторЗапросаРасширеннаяПодсказка" id="92"/>
 		</InputField>
@@ -613,7 +618,7 @@
 			<Type>
 				<v8:Type>xs:string</v8:Type>
 				<v8:StringQualifiers>
-					<v8:Length>36</v8:Length>
+					<v8:Length>40</v8:Length>
 					<v8:AllowedLength>Variable</v8:AllowedLength>
 				</v8:StringQualifiers>
 			</Type>
@@ -719,7 +724,7 @@
 			<ToolTip>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>Забрать ответ из очереди или показать JSON, сохранённый расширением</v8:content>
+					<v8:content>Забрать ответ по идентификатору на форме. Идентификатор можно вставить из предзаявки</v8:content>
 				</v8:item>
 			</ToolTip>
 			<Action>ОбновитьОтвет</Action>
