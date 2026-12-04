@@ -22,5 +22,6 @@ Pre-push gate:
 - Jenkins 3× ABORTED stop: not triggered / armed (no auto-retrigger; wait for explicit command)
 - SonarQube Quality Gate: planned after MR build / OK / ERROR (blocking findings…)
 - Repo rules self-review: passed / issues fixed
+- Configuration Version bump absent: yes (no `<Version>` change in Configuration.xml) / BLOCKED (revert; release manager only)
 - MR encoding check planned/done: yes/no
 ```
