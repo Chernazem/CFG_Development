@@ -1,5 +1,7 @@
 ﻿# GitLab MR и кодировка
 
+Содержание описания (зачем / что сделано / границы / проверка) — отдельно: [`gitlab-mr-description.md`](gitlab-mr-description.md) и `.cursor/rules/gitlab-mr-description.mdc`. Этот файл только про UTF-8 и доставку текста в GitLab.
+
 При создании или обновлении Merge Request из automation, CLI или agent-процесса заголовок и описание с кириллицей готовить в UTF-8 JSON-файле без BOM и отправлять через `curl.exe --data-binary` с `Content-Type: application/json; charset=utf-8`.
 
 Не передавай русский текст напрямую в аргументах PowerShell:

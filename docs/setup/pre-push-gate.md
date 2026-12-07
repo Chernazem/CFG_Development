@@ -17,7 +17,7 @@ Pre-push gate:
 - Unit-test quality self-review: business cases + XML fixtures for static data (no BSL constructors in Given) + strict expected equality checked
 - External unstable analysis: not needed / checked failed tests for fixture/test/data impact
 - Main baseline comparison for MR unstable: not needed / compared with last 5 completed main builds, running main ignored, MR-only failures analyzed and recorded in MR
-- MR description sync after push: planned/done, matches actual branch diff/checks/failure analysis
+- MR description sync after push: planned/done; matches actual branch diff/checks/failure analysis; written for a reader who knows the process only at a high level (`docs/setup/gitlab-mr-description.md`)
 - Jenkins heartbeat plan: recurring every 30 minutes while build is running or not started; terminal build analyzed once, result reported, heartbeat stopped
 - Jenkins 3× ABORTED stop: not triggered / armed (no auto-retrigger; wait for explicit command)
 - SonarQube Quality Gate: planned after MR build / OK / ERROR (blocking findings…)

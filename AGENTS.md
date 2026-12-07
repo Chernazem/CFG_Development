@@ -26,7 +26,7 @@ Runbook'и LSP, Unit, Jenkins и сети — в [`docs/setup/`](docs/setup/). �
 
 Маршрутизация ролей и места артефактов — `.cursor/rules/multi-agent.mdc`. Состав навыков — [`docs/setup/ai-rules.md`](docs/setup/ai-rules.md) и [`docs/setup/cc-1c-skills.md`](docs/setup/cc-1c-skills.md). Каталог `cf-*` / `db-*` / `form-*` вызывать по имени.
 
-Перед push продуктовой ветки заполни [`docs/setup/pre-push-gate.md`](docs/setup/pre-push-gate.md).
+Перед push продуктовой ветки заполни [`docs/setup/pre-push-gate.md`](docs/setup/pre-push-gate.md). Описание продуктового MR — [`docs/setup/gitlab-mr-description.md`](docs/setup/gitlab-mr-description.md) (для читателя, который знает процесс только в общих чертах).
 
 ## Границы
 
