@@ -21,5 +21,5 @@ Skill `1c-external-epf-authoring`: `EPF_ROOT` = путь **вне** product clon
 ## Уборка ошибочного коммита
 
 1. Перенести актуальные исходники/`.epf` в `artifacts/exchange` (или в test CFE).
-2. В ветке той же `DEV-XXXXXX`: удалить `epf/` из product repo, при необходимости `/epf/` в `.gitignore`.
-3. MR → `main` / `prerelease` по critical-flow; описание — по `gitlab-mr-description.md`.
+2. В ветке той же `DEV-XXXXXX`: удалить `epf/` из product repo целиком. **Не** править `.gitignore` и не оставлять в docs/AGENTS конфигурации указателей «куда класть epf» — канон только в оболочке.
+3. MR → `main` / `prerelease` по critical-flow; описание — по `gitlab-mr-description.md`. Diff MR = только удаление ошибочных файлов.
