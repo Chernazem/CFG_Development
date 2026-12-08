@@ -1,0 +1,277 @@
+{
+  "title": "Тест интеграции сервиса доп. продуктов",
+  "properties": {
+    "autoTitle": false,
+    "commandBarLocation": "Top"
+  },
+  "events": {
+    "OnCreateAtServer": "ПриСозданииНаСервере"
+  },
+  "attributes": [
+    {
+      "name": "Объект",
+      "type": "ExternalDataProcessorObject.ТестИнтеграцииСервисДопПродуктов",
+      "main": true
+    },
+    { "name": "СценарийТеста", "type": "string(50)" },
+    { "name": "КонтрагентСсылкаСтрока", "type": "string(50)" },
+    { "name": "ЗаявкаСсылкаСтрока", "type": "string(50)" },
+    { "name": "ДоговорСсылкаСтрока", "type": "string(50)" },
+    { "name": "ИдентификаторКлиента", "type": "string(50)" },
+    { "name": "ИдентификаторЗаявки", "type": "string(50)" },
+    { "name": "Канал", "type": "string(50)" },
+    { "name": "ВидОбластиПокрытия", "type": "string(50)" },
+    { "name": "ИдентификаторОбластиПокрытия", "type": "string(50)" },
+    { "name": "ВидОперации", "type": "string(50)" },
+    { "name": "ВидЗайма", "type": "string(50)" },
+    { "name": "СценарийСделки", "type": "string(50)" },
+    { "name": "СуммаОформления", "type": "decimal(15,2)" },
+    { "name": "СрокДней", "type": "decimal(10,0)" },
+    { "name": "ИдентификаторРешения", "type": "string(100)" },
+    { "name": "ИдентификаторыОфертТекст", "type": "string" },
+    { "name": "ДатаОкончанияПокрытия", "type": "string(30)" },
+    { "name": "ПричинаОсвобождения", "type": "string(50)" },
+    { "name": "КодСостоянияHTTP", "type": "decimal(10,0)" },
+    { "name": "ИсходВызова", "type": "string(100)" },
+    { "name": "ТекстПредупреждения", "type": "string" },
+    { "name": "ТелоЗапросаТекст", "type": "string" },
+    { "name": "ТелоОтветаТекст", "type": "string" },
+    { "name": "ПоследнийОтветПодбораТекст", "type": "string" },
+    { "name": "ЛогДействий", "type": "string" },
+    { "name": "ЗаполнятьТолькоПустые", "type": "boolean" },
+    { "name": "ОписаниеПодобранныхДанных", "type": "string" }
+  ],
+  "commands": [
+    { "name": "ПрименитьСценарий", "action": "ПрименитьСценарий", "title": "Применить сценарий" },
+    { "name": "ЗаполнитьИзСсылок", "action": "ЗаполнитьИзСсылок", "title": "Заполнить из ссылок" },
+    { "name": "ПодобратьДанныеИзИБ", "action": "ПодобратьДанныеИзИБ", "title": "Подобрать данные из ИБ" },
+    { "name": "СгенерироватьТестовыеИдентификаторы", "action": "СгенерироватьТестовыеИдентификаторы", "title": "Сгенерировать GUID" },
+    { "name": "ВыполнитьПодборОферт", "action": "ВыполнитьПодборОферт", "title": "1. offerings/list" },
+    { "name": "ПодставитьИдентификаторРешения", "action": "ПодставитьИдентификаторРешения", "title": "Подставить decision_id из list" },
+    { "name": "ПодставитьИдентификаторыОферт", "action": "ПодставитьИдентификаторыОферт", "title": "Взять все offer_id из list" },
+    { "name": "ВыполнитьВыборОферт", "action": "ВыполнитьВыборОферт", "title": "2. offerings/select" },
+    { "name": "ВыполнитьОсвобождениеВыбора", "action": "ВыполнитьОсвобождениеВыбора", "title": "3. offerings/release" },
+    { "name": "ОчиститьРезультат", "action": "ОчиститьРезультат", "title": "Очистить результат" }
+  ],
+  "elements": [
+    {
+      "group": "vertical",
+      "name": "ГруппаКорень",
+      "title": "Корень",
+      "showTitle": false,
+      "children": [
+        {
+          "group": "vertical",
+          "name": "ГруппаКонтекст",
+          "title": "Контекст / сценарий",
+          "children": [
+            {
+              "input": "СценарийТеста",
+              "path": "СценарийТеста",
+              "title": "Сценарий",
+              "dropListButton": true,
+              "choiceList": [
+                { "value": "ОбычнаяВыдача", "presentation": "ОбычнаяВыдача" },
+                { "value": "ТраншКЛ", "presentation": "ТраншКЛ" },
+                { "value": "РефинансированиеТранша", "presentation": "РефинансированиеТранша" },
+                { "value": "Продление", "presentation": "Продление" },
+                { "value": "Произвольный", "presentation": "Произвольный" }
+              ],
+              "handlers": { "OnChange": "СценарийТестаПриИзменении" }
+            },
+            {
+              "group": "horizontal",
+              "name": "ГруппаСсылки",
+              "title": "Ссылки (GUID)",
+              "showTitle": true,
+              "children": [
+                { "input": "КонтрагентСсылкаСтрока", "path": "КонтрагентСсылкаСтрока", "title": "Контрагент GUID", "width": 40 },
+                { "input": "ЗаявкаСсылкаСтрока", "path": "ЗаявкаСсылкаСтрока", "title": "Заявка GUID", "width": 40 },
+                { "input": "ДоговорСсылкаСтрока", "path": "ДоговорСсылкаСтрока", "title": "Договор/транш GUID", "width": 40 }
+              ]
+            },
+            {
+              "check": "ЗаполнятьТолькоПустые",
+              "path": "ЗаполнятьТолькоПустые",
+              "title": "Заполнять только пустые поля"
+            },
+            {
+              "group": "horizontal",
+              "name": "ГруппаКнопкиКонтекст",
+              "showTitle": false,
+              "children": [
+                { "button": "ПрименитьСценарий", "command": "ПрименитьСценарий" },
+                { "button": "ПодобратьДанныеИзИБ", "command": "ПодобратьДанныеИзИБ" },
+                { "button": "СгенерироватьТестовыеИдентификаторы", "command": "СгенерироватьТестовыеИдентификаторы" },
+                { "button": "ЗаполнитьИзСсылок", "command": "ЗаполнитьИзСсылок" }
+              ]
+            },
+            {
+              "input": "ОписаниеПодобранныхДанных",
+              "path": "ОписаниеПодобранныхДанных",
+              "title": "Что подобрано",
+              "multiLine": true,
+              "height": 3,
+              "readOnly": true,
+              "horizontalStretch": true,
+              "autoMaxWidth": false
+            }
+          ]
+        },
+        {
+          "group": "vertical",
+          "name": "ГруппаПодбор",
+          "title": "Параметры list",
+          "children": [
+            {
+              "group": "horizontal",
+              "name": "ГруппаПодбор1",
+              "showTitle": false,
+              "children": [
+                { "input": "ИдентификаторКлиента", "path": "ИдентификаторКлиента", "title": "client_ref", "width": 40 },
+                { "input": "ИдентификаторЗаявки", "path": "ИдентификаторЗаявки", "title": "external_ref (заявка)", "width": 40 },
+                { "input": "Канал", "path": "Канал", "title": "channel", "width": 20 }
+              ]
+            },
+            {
+              "group": "horizontal",
+              "name": "ГруппаПодбор2",
+              "showTitle": false,
+              "children": [
+                {
+                  "input": "ВидОбластиПокрытия",
+                  "path": "ВидОбластиПокрытия",
+                  "title": "coverage_scope_kind",
+                  "dropListButton": true,
+                  "choiceList": [
+                    { "value": "", "presentation": "(пусто)" },
+                    { "value": "loan_agreement", "presentation": "loan_agreement" },
+                    { "value": "credit_line_tranche", "presentation": "credit_line_tranche" },
+                    { "value": "standalone", "presentation": "standalone" }
+                  ]
+                },
+                { "input": "ИдентификаторОбластиПокрытия", "path": "ИдентификаторОбластиПокрытия", "title": "scope_id", "width": 40 },
+                { "input": "ВидОперации", "path": "ВидОперации", "title": "operation_kind", "width": 20 }
+              ]
+            },
+            {
+              "group": "horizontal",
+              "name": "ГруппаПодбор3",
+              "showTitle": false,
+              "children": [
+                { "input": "ВидЗайма", "path": "ВидЗайма", "title": "loan_kind", "width": 20 },
+                { "input": "СценарийСделки", "path": "СценарийСделки", "title": "deal_scenario", "width": 20 },
+                { "input": "СуммаОформления", "path": "СуммаОформления", "title": "requested_amount", "width": 15 },
+                { "input": "СрокДней", "path": "СрокДней", "title": "term_days", "width": 10 }
+              ]
+            },
+            { "button": "ВыполнитьПодборОферт", "command": "ВыполнитьПодборОферт", "defaultButton": true }
+          ]
+        },
+        {
+          "group": "vertical",
+          "name": "ГруппаВыборОсвобождение",
+          "title": "Параметры select / release",
+          "children": [
+            {
+              "group": "horizontal",
+              "name": "ГруппаВыбор1",
+              "showTitle": false,
+              "children": [
+                { "input": "ИдентификаторРешения", "path": "ИдентификаторРешения", "title": "decision_id", "width": 40 },
+                { "input": "ДатаОкончанияПокрытия", "path": "ДатаОкончанияПокрытия", "title": "ends_at (дата)", "width": 20 },
+                {
+                  "input": "ПричинаОсвобождения",
+                  "path": "ПричинаОсвобождения",
+                  "title": "reason",
+                  "dropListButton": true,
+                  "choiceList": [
+                    { "value": "client_refused", "presentation": "client_refused" },
+                    { "value": "payment_missing", "presentation": "payment_missing" }
+                  ]
+                }
+              ]
+            },
+            {
+              "input": "ИдентификаторыОфертТекст",
+              "path": "ИдентификаторыОфертТекст",
+              "title": "offer_ids (по одному в строке)",
+              "multiLine": true,
+              "height": 4,
+              "horizontalStretch": true,
+              "autoMaxWidth": false
+            },
+            {
+              "group": "horizontal",
+              "name": "ГруппаКнопкиВыбор",
+              "showTitle": false,
+              "children": [
+                { "button": "ПодставитьИдентификаторРешения", "command": "ПодставитьИдентификаторРешения" },
+                { "button": "ПодставитьИдентификаторыОферт", "command": "ПодставитьИдентификаторыОферт" },
+                { "button": "ВыполнитьВыборОферт", "command": "ВыполнитьВыборОферт" },
+                { "button": "ВыполнитьОсвобождениеВыбора", "command": "ВыполнитьОсвобождениеВыбора" }
+              ]
+            }
+          ]
+        },
+        {
+          "group": "vertical",
+          "name": "ГруппаРезультат",
+          "title": "Результат",
+          "children": [
+            {
+              "group": "horizontal",
+              "name": "ГруппаИсход",
+              "showTitle": false,
+              "children": [
+                { "input": "КодСостоянияHTTP", "path": "КодСостоянияHTTP", "title": "HTTP", "readOnly": true, "width": 10 },
+                { "input": "ИсходВызова", "path": "ИсходВызова", "title": "Исход", "readOnly": true, "width": 30 },
+                { "button": "ОчиститьРезультат", "command": "ОчиститьРезультат" }
+              ]
+            },
+            {
+              "input": "ТекстПредупреждения",
+              "path": "ТекстПредупреждения",
+              "title": "Предупреждение / ошибка",
+              "multiLine": true,
+              "height": 3,
+              "readOnly": true,
+              "horizontalStretch": true,
+              "autoMaxWidth": false
+            },
+            {
+              "input": "ТелоЗапросаТекст",
+              "path": "ТелоЗапросаТекст",
+              "title": "Request JSON",
+              "multiLine": true,
+              "height": 6,
+              "readOnly": true,
+              "horizontalStretch": true,
+              "autoMaxWidth": false
+            },
+            {
+              "input": "ТелоОтветаТекст",
+              "path": "ТелоОтветаТекст",
+              "title": "Response JSON",
+              "multiLine": true,
+              "height": 8,
+              "readOnly": true,
+              "horizontalStretch": true,
+              "autoMaxWidth": false
+            },
+            {
+              "input": "ЛогДействий",
+              "path": "ЛогДействий",
+              "title": "Лог",
+              "multiLine": true,
+              "height": 5,
+              "readOnly": true,
+              "horizontalStretch": true,
+              "autoMaxWidth": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

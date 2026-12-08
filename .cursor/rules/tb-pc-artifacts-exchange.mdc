@@ -23,6 +23,7 @@ alwaysApply: true
 ## Запрещено для handoff
 
 - Класть EPF/CFE «для скачать коллеге» в GitLab conf-main / extensions «чтобы ушло в main».
+- Коммитить локальные/ручные тестовые `.epf` и выгрузки `epf/` в product git — см. `.cursor/rules/no-local-epf-in-product-repos.mdc` и `docs/setup/local-test-epf.md` (канон: этот каталог или тестовое расширение).
 - Передавать такие файлы через Яндекс.Диск / `_AI`, если достаточно `artifacts/exchange`.
 - Секреты, `.dt` / `.1cd`, полные выгрузки ИБ.
 

@@ -36,6 +36,7 @@ Runbook'и LSP, Unit, Jenkins и сети — в [`docs/setup/`](docs/setup/). �
 - Ключ `DEV-XXXXXX` обязателен в продуктовых ветках, коммитах и MR (`.cursor/rules/dev-task-key-required.mdc`).
 - Версию конфигурации (`Configuration.xml` → `<Version>`) в DEV-коммитах не поднимать: только релиз-менеджер при сборке релиза (`.cursor/rules/no-configuration-version-bump.mdc`).
 - Секреты только в `.env`, `.env.*`, `secrets/`, `credentials.*` корня workspace. В правила, логи и MR их не копировать.
+- Локальные тестовые EPF не коммитить в product git (`conf-main` / `extensions`): только `artifacts/exchange` или тестовое расширение — `.cursor/rules/no-local-epf-in-product-repos.mdc`, `docs/setup/local-test-epf.md`.
 
 ## Приоритет правил
 

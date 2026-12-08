@@ -1,0 +1,24 @@
+---
+description: Локальные тестовые EPF не класть в GitLab conf-main/extensions — только artifacts или тестовое расширение
+alwaysApply: true
+---
+
+# Локальные обработки (EPF) не в product git
+
+Ручные/локальные внешние обработки для отладки и e2e стенда (**не** unit-фикстуры `src/tests`) **запрещено** коммитить в продуктовые репозитории `repos/conf-main`, `repos/extensions`, `repos/api-swagger` и их task-клоны (в т.ч. каталоги вроде `epf/`, `tools/epf` с `.epf` внутри GitLab TB / tb_ext).
+
+## Куда класть
+
+1. **Только себе / handoff между машинами** — `artifacts/exchange/...` корневого `CFG_Development` (см. `.cursor/rules/tb-pc-artifacts-exchange.mdc`, `docs/setup/local-test-epf.md`): исходники выгрузки + собранный `.epf`, рядом `NOTES.md`.
+2. **Отдать команде в ИБ надолго** — встроить в **тестовое расширение** целевого контура (отдельная DEV-задача / MR в `extensions` или принятый test CFE), не в основную конфигурацию `src/cf`.
+
+Сборка XML→EPF — skill `1c-external-epf-authoring`; `EPF_ROOT` указывать **вне** product git (workspace `artifacts/…`, `tools/epf` оболочки и т.п.).
+
+## Запрещено
+
+- `git add` `.epf` / выгрузки внешней обработки в MR `conf-main` / product `extensions` «чтобы у коллеги скачалось из main».
+- Держать постоянный `epf/` в корне эталона GitLab TB.
+
+## Если уже попало в product main
+
+Удалить отдельным коммитом/MR с тем же ключом `DEV-XXXXXX`, под которым обработку заводили; канон перенести в `artifacts/exchange` или в тестовое расширение. При необходимости добавить в `.gitignore` продуктового репо шаблон вроде `/epf/`.

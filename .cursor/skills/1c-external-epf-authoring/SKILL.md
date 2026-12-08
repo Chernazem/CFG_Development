@@ -13,7 +13,7 @@ description: Создает и обновляет внешние обработ�
 
 Пользователь обязан явно указать:
 
-- `EPF_ROOT`: путь к каталогу, где лежат внешние обработки в формате выгрузки (например `src/vibe`, `src/epf`, `tools/epf` и т.п.)
+- `EPF_ROOT`: путь к каталогу выгрузки **вне** product git (`artifacts/exchange/...`, `tools/epf` оболочки и т.п.). Не `repos/conf-main/epf` и не GitLab TB — см. `.cursor/rules/no-local-epf-in-product-repos.mdc`
 - `EPF_NAME`: имя обработки (каталог и корневой XML), например `ИмяОбработки`
 
 Далее в скилле используем \(EPF_DIR = EPF_ROOT/EPF_NAME\).

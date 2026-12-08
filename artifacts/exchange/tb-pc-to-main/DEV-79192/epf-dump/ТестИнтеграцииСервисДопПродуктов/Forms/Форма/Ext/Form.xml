@@ -1,0 +1,1021 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.17">
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Тест интеграции сервиса доп. продуктов</v8:content>
+		</v8:item>
+	</Title>
+	<AutoTitle>false</AutoTitle>
+	<CommandBarLocation>Top</CommandBarLocation>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1"/>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаКорень" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Корень</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Vertical</Group>
+			<ShowTitle>false</ShowTitle>
+			<ExtendedTooltip name="ГруппаКореньРасширеннаяПодсказка" id="2"/>
+			<ChildItems>
+				<UsualGroup name="ГруппаКонтекст" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Контекст / сценарий</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<ExtendedTooltip name="ГруппаКонтекстРасширеннаяПодсказка" id="4"/>
+					<ChildItems>
+						<InputField name="СценарийТеста" id="5">
+							<DataPath>СценарийТеста</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Сценарий</v8:content>
+								</v8:item>
+							</Title>
+							<DropListButton>true</DropListButton>
+							<ContextMenu name="СценарийТестаКонтекстноеМеню" id="6"/>
+							<ExtendedTooltip name="СценарийТестаРасширеннаяПодсказка" id="7"/>
+						</InputField>
+						<UsualGroup name="ГруппаСсылки" id="8">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Ссылки (GUID)</v8:content>
+								</v8:item>
+							</Title>
+							<Group>Horizontal</Group>
+							<ExtendedTooltip name="ГруппаСсылкиРасширеннаяПодсказка" id="9"/>
+							<ChildItems>
+								<InputField name="КонтрагентСсылкаСтрока" id="10">
+									<DataPath>КонтрагентСсылкаСтрока</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Контрагент GUID</v8:content>
+										</v8:item>
+									</Title>
+									<Width>40</Width>
+									<ContextMenu name="КонтрагентСсылкаСтрокаКонтекстноеМеню" id="11"/>
+									<ExtendedTooltip name="КонтрагентСсылкаСтрокаРасширеннаяПодсказка" id="12"/>
+								</InputField>
+								<InputField name="ЗаявкаСсылкаСтрока" id="13">
+									<DataPath>ЗаявкаСсылкаСтрока</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Заявка GUID</v8:content>
+										</v8:item>
+									</Title>
+									<Width>40</Width>
+									<ContextMenu name="ЗаявкаСсылкаСтрокаКонтекстноеМеню" id="14"/>
+									<ExtendedTooltip name="ЗаявкаСсылкаСтрокаРасширеннаяПодсказка" id="15"/>
+								</InputField>
+								<InputField name="ДоговорСсылкаСтрока" id="16">
+									<DataPath>ДоговорСсылкаСтрока</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Договор/транш GUID</v8:content>
+										</v8:item>
+									</Title>
+									<Width>40</Width>
+									<ContextMenu name="ДоговорСсылкаСтрокаКонтекстноеМеню" id="17"/>
+									<ExtendedTooltip name="ДоговорСсылкаСтрокаРасширеннаяПодсказка" id="18"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<CheckBoxField name="ЗаполнятьТолькоПустые" id="149">
+							<DataPath>ЗаполнятьТолькоПустые</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Заполнять только пустые поля</v8:content>
+								</v8:item>
+							</Title>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ЗаполнятьТолькоПустыеКонтекстноеМеню" id="150"/>
+							<ExtendedTooltip name="ЗаполнятьТолькоПустыеРасширеннаяПодсказка" id="151"/>
+						</CheckBoxField>
+						<UsualGroup name="ГруппаКнопкиКонтекст" id="19">
+							<Group>Horizontal</Group>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаКнопкиКонтекстРасширеннаяПодсказка" id="20"/>
+							<ChildItems>
+								<Button name="ПрименитьСценарий" id="21">
+									<CommandName>Form.Command.ПрименитьСценарий</CommandName>
+									<ExtendedTooltip name="ПрименитьСценарийРасширеннаяПодсказка" id="22"/>
+								</Button>
+								<Button name="ПодобратьДанныеИзИБ" id="152">
+									<CommandName>Form.Command.ПодобратьДанныеИзИБ</CommandName>
+									<ExtendedTooltip name="ПодобратьДанныеИзИБРасширеннаяПодсказка" id="153"/>
+								</Button>
+								<Button name="СгенерироватьТестовыеИдентификаторы" id="154">
+									<CommandName>Form.Command.СгенерироватьТестовыеИдентификаторы</CommandName>
+									<ExtendedTooltip name="СгенерироватьТестовыеИдентификаторыРасширеннаяПодсказка" id="155"/>
+								</Button>
+								<Button name="ЗаполнитьИзСсылок" id="23">
+									<CommandName>Form.Command.ЗаполнитьИзСсылок</CommandName>
+									<ExtendedTooltip name="ЗаполнитьИзСсылокРасширеннаяПодсказка" id="24"/>
+								</Button>
+							</ChildItems>
+						</UsualGroup>
+						<InputField name="ОписаниеПодобранныхДанных" id="156">
+							<DataPath>ОписаниеПодобранныхДанных</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Что подобрано</v8:content>
+								</v8:item>
+							</Title>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<HorizontalStretch>true</HorizontalStretch>
+							<MultiLine>true</MultiLine>
+							<Height>3</Height>
+							<ContextMenu name="ОписаниеПодобранныхДанныхКонтекстноеМеню" id="157"/>
+							<ExtendedTooltip name="ОписаниеПодобранныхДанныхРасширеннаяПодсказка" id="158"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ГруппаПодбор" id="25">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Параметры list</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<ExtendedTooltip name="ГруппаПодборРасширеннаяПодсказка" id="26"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаПодбор1" id="27">
+							<Group>Horizontal</Group>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаПодбор1РасширеннаяПодсказка" id="28"/>
+							<ChildItems>
+								<InputField name="ИдентификаторКлиента" id="29">
+									<DataPath>ИдентификаторКлиента</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>client_ref</v8:content>
+										</v8:item>
+									</Title>
+									<Width>40</Width>
+									<ContextMenu name="ИдентификаторКлиентаКонтекстноеМеню" id="30"/>
+									<ExtendedTooltip name="ИдентификаторКлиентаРасширеннаяПодсказка" id="31"/>
+								</InputField>
+								<InputField name="ИдентификаторЗаявки" id="32">
+									<DataPath>ИдентификаторЗаявки</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>external_ref (заявка)</v8:content>
+										</v8:item>
+									</Title>
+									<Width>40</Width>
+									<ContextMenu name="ИдентификаторЗаявкиКонтекстноеМеню" id="33"/>
+									<ExtendedTooltip name="ИдентификаторЗаявкиРасширеннаяПодсказка" id="34"/>
+								</InputField>
+								<InputField name="Канал" id="35">
+									<DataPath>Канал</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>channel</v8:content>
+										</v8:item>
+									</Title>
+									<Width>20</Width>
+									<ContextMenu name="КаналКонтекстноеМеню" id="36"/>
+									<ExtendedTooltip name="КаналРасширеннаяПодсказка" id="37"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаПодбор2" id="38">
+							<Group>Horizontal</Group>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаПодбор2РасширеннаяПодсказка" id="39"/>
+							<ChildItems>
+								<InputField name="ВидОбластиПокрытия" id="40">
+									<DataPath>ВидОбластиПокрытия</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>coverage_scope_kind</v8:content>
+										</v8:item>
+									</Title>
+									<DropListButton>true</DropListButton>
+									<ContextMenu name="ВидОбластиПокрытияКонтекстноеМеню" id="41"/>
+									<ExtendedTooltip name="ВидОбластиПокрытияРасширеннаяПодсказка" id="42"/>
+								</InputField>
+								<InputField name="ИдентификаторОбластиПокрытия" id="43">
+									<DataPath>ИдентификаторОбластиПокрытия</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>scope_id</v8:content>
+										</v8:item>
+									</Title>
+									<Width>40</Width>
+									<ContextMenu name="ИдентификаторОбластиПокрытияКонтекстноеМеню" id="44"/>
+									<ExtendedTooltip name="ИдентификаторОбластиПокрытияРасширеннаяПодсказка" id="45"/>
+								</InputField>
+								<InputField name="ВидОперации" id="46">
+									<DataPath>ВидОперации</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>operation_kind</v8:content>
+										</v8:item>
+									</Title>
+									<Width>20</Width>
+									<ContextMenu name="ВидОперацииКонтекстноеМеню" id="47"/>
+									<ExtendedTooltip name="ВидОперацииРасширеннаяПодсказка" id="48"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаПодбор3" id="49">
+							<Group>Horizontal</Group>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаПодбор3РасширеннаяПодсказка" id="50"/>
+							<ChildItems>
+								<InputField name="ВидЗайма" id="51">
+									<DataPath>ВидЗайма</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>loan_kind</v8:content>
+										</v8:item>
+									</Title>
+									<Width>20</Width>
+									<ContextMenu name="ВидЗаймаКонтекстноеМеню" id="52"/>
+									<ExtendedTooltip name="ВидЗаймаРасширеннаяПодсказка" id="53"/>
+								</InputField>
+								<InputField name="СценарийСделки" id="54">
+									<DataPath>СценарийСделки</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>deal_scenario</v8:content>
+										</v8:item>
+									</Title>
+									<Width>20</Width>
+									<ContextMenu name="СценарийСделкиКонтекстноеМеню" id="55"/>
+									<ExtendedTooltip name="СценарийСделкиРасширеннаяПодсказка" id="56"/>
+								</InputField>
+								<InputField name="СуммаОформления" id="57">
+									<DataPath>СуммаОформления</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>requested_amount</v8:content>
+										</v8:item>
+									</Title>
+									<Width>15</Width>
+									<ContextMenu name="СуммаОформленияКонтекстноеМеню" id="58"/>
+									<ExtendedTooltip name="СуммаОформленияРасширеннаяПодсказка" id="59"/>
+								</InputField>
+								<InputField name="СрокДней" id="60">
+									<DataPath>СрокДней</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>term_days</v8:content>
+										</v8:item>
+									</Title>
+									<Width>10</Width>
+									<ContextMenu name="СрокДнейКонтекстноеМеню" id="61"/>
+									<ExtendedTooltip name="СрокДнейРасширеннаяПодсказка" id="62"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<Button name="ВыполнитьПодборОферт" id="63">
+							<CommandName>Form.Command.ВыполнитьПодборОферт</CommandName>
+							<DefaultButton>true</DefaultButton>
+							<ExtendedTooltip name="ВыполнитьПодборОфертРасширеннаяПодсказка" id="64"/>
+						</Button>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ГруппаВыборОсвобождение" id="65">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Параметры select / release</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<ExtendedTooltip name="ГруппаВыборОсвобождениеРасширеннаяПодсказка" id="66"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаВыбор1" id="67">
+							<Group>Horizontal</Group>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаВыбор1РасширеннаяПодсказка" id="68"/>
+							<ChildItems>
+								<InputField name="ИдентификаторРешения" id="69">
+									<DataPath>ИдентификаторРешения</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>decision_id</v8:content>
+										</v8:item>
+									</Title>
+									<Width>40</Width>
+									<ContextMenu name="ИдентификаторРешенияКонтекстноеМеню" id="70"/>
+									<ExtendedTooltip name="ИдентификаторРешенияРасширеннаяПодсказка" id="71"/>
+								</InputField>
+								<InputField name="ДатаОкончанияПокрытия" id="72">
+									<DataPath>ДатаОкончанияПокрытия</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>ends_at (дата)</v8:content>
+										</v8:item>
+									</Title>
+									<Width>20</Width>
+									<ContextMenu name="ДатаОкончанияПокрытияКонтекстноеМеню" id="73"/>
+									<ExtendedTooltip name="ДатаОкончанияПокрытияРасширеннаяПодсказка" id="74"/>
+								</InputField>
+								<InputField name="ПричинаОсвобождения" id="75">
+									<DataPath>ПричинаОсвобождения</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>reason</v8:content>
+										</v8:item>
+									</Title>
+									<DropListButton>true</DropListButton>
+									<ContextMenu name="ПричинаОсвобожденияКонтекстноеМеню" id="76"/>
+									<ExtendedTooltip name="ПричинаОсвобожденияРасширеннаяПодсказка" id="77"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<InputField name="ИдентификаторыОфертТекст" id="78">
+							<DataPath>ИдентификаторыОфертТекст</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>offer_ids (по одному в строке)</v8:content>
+								</v8:item>
+							</Title>
+							<MultiLine>true</MultiLine>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<Height>4</Height>
+							<HorizontalStretch>true</HorizontalStretch>
+							<ContextMenu name="ИдентификаторыОфертТекстКонтекстноеМеню" id="79"/>
+							<ExtendedTooltip name="ИдентификаторыОфертТекстРасширеннаяПодсказка" id="80"/>
+						</InputField>
+						<UsualGroup name="ГруппаКнопкиВыбор" id="81">
+							<Group>Horizontal</Group>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаКнопкиВыборРасширеннаяПодсказка" id="82"/>
+							<ChildItems>
+								<Button name="ПодставитьИдентификаторРешения" id="83">
+									<CommandName>Form.Command.ПодставитьИдентификаторРешения</CommandName>
+									<ExtendedTooltip name="ПодставитьИдентификаторРешенияРасширеннаяПодсказка" id="84"/>
+								</Button>
+								<Button name="ПодставитьИдентификаторыОферт" id="85">
+									<CommandName>Form.Command.ПодставитьИдентификаторыОферт</CommandName>
+									<ExtendedTooltip name="ПодставитьИдентификаторыОфертРасширеннаяПодсказка" id="86"/>
+								</Button>
+								<Button name="ВыполнитьВыборОферт" id="87">
+									<CommandName>Form.Command.ВыполнитьВыборОферт</CommandName>
+									<ExtendedTooltip name="ВыполнитьВыборОфертРасширеннаяПодсказка" id="88"/>
+								</Button>
+								<Button name="ВыполнитьОсвобождениеВыбора" id="89">
+									<CommandName>Form.Command.ВыполнитьОсвобождениеВыбора</CommandName>
+									<ExtendedTooltip name="ВыполнитьОсвобождениеВыбораРасширеннаяПодсказка" id="90"/>
+								</Button>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="ГруппаРезультат" id="91">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Результат</v8:content>
+						</v8:item>
+					</Title>
+					<Group>Vertical</Group>
+					<ExtendedTooltip name="ГруппаРезультатРасширеннаяПодсказка" id="92"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаИсход" id="93">
+							<Group>Horizontal</Group>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаИсходРасширеннаяПодсказка" id="94"/>
+							<ChildItems>
+								<InputField name="КодСостоянияHTTP" id="95">
+									<DataPath>КодСостоянияHTTP</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>HTTP</v8:content>
+										</v8:item>
+									</Title>
+									<ReadOnly>true</ReadOnly>
+									<Width>10</Width>
+									<ContextMenu name="КодСостоянияHTTPКонтекстноеМеню" id="96"/>
+									<ExtendedTooltip name="КодСостоянияHTTPРасширеннаяПодсказка" id="97"/>
+								</InputField>
+								<InputField name="ИсходВызова" id="98">
+									<DataPath>ИсходВызова</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Исход</v8:content>
+										</v8:item>
+									</Title>
+									<ReadOnly>true</ReadOnly>
+									<Width>30</Width>
+									<ContextMenu name="ИсходВызоваКонтекстноеМеню" id="99"/>
+									<ExtendedTooltip name="ИсходВызоваРасширеннаяПодсказка" id="100"/>
+								</InputField>
+								<Button name="ОчиститьРезультат" id="101">
+									<CommandName>Form.Command.ОчиститьРезультат</CommandName>
+									<ExtendedTooltip name="ОчиститьРезультатРасширеннаяПодсказка" id="102"/>
+								</Button>
+							</ChildItems>
+						</UsualGroup>
+						<InputField name="ТекстПредупреждения" id="103">
+							<DataPath>ТекстПредупреждения</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Предупреждение / ошибка</v8:content>
+								</v8:item>
+							</Title>
+							<ReadOnly>true</ReadOnly>
+							<MultiLine>true</MultiLine>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<Height>3</Height>
+							<HorizontalStretch>true</HorizontalStretch>
+							<ContextMenu name="ТекстПредупрежденияКонтекстноеМеню" id="104"/>
+							<ExtendedTooltip name="ТекстПредупрежденияРасширеннаяПодсказка" id="105"/>
+						</InputField>
+						<InputField name="ТелоЗапросаТекст" id="106">
+							<DataPath>ТелоЗапросаТекст</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Request JSON</v8:content>
+								</v8:item>
+							</Title>
+							<ReadOnly>true</ReadOnly>
+							<MultiLine>true</MultiLine>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<Height>6</Height>
+							<HorizontalStretch>true</HorizontalStretch>
+							<ContextMenu name="ТелоЗапросаТекстКонтекстноеМеню" id="107"/>
+							<ExtendedTooltip name="ТелоЗапросаТекстРасширеннаяПодсказка" id="108"/>
+						</InputField>
+						<InputField name="ТелоОтветаТекст" id="109">
+							<DataPath>ТелоОтветаТекст</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Response JSON</v8:content>
+								</v8:item>
+							</Title>
+							<ReadOnly>true</ReadOnly>
+							<MultiLine>true</MultiLine>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<Height>8</Height>
+							<HorizontalStretch>true</HorizontalStretch>
+							<ContextMenu name="ТелоОтветаТекстКонтекстноеМеню" id="110"/>
+							<ExtendedTooltip name="ТелоОтветаТекстРасширеннаяПодсказка" id="111"/>
+						</InputField>
+						<InputField name="ЛогДействий" id="112">
+							<DataPath>ЛогДействий</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Лог</v8:content>
+								</v8:item>
+							</Title>
+							<ReadOnly>true</ReadOnly>
+							<MultiLine>true</MultiLine>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<Height>5</Height>
+							<HorizontalStretch>true</HorizontalStretch>
+							<ContextMenu name="ЛогДействийКонтекстноеМеню" id="113"/>
+							<ExtendedTooltip name="ЛогДействийРасширеннаяПодсказка" id="114"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="115">
+			<Type>
+				<v8:Type>cfg:ExternalDataProcessorObject.ТестИнтеграцииСервисДопПродуктов</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="СценарийТеста" id="116">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сценарий теста</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>50</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="КонтрагентСсылкаСтрока" id="117">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Контрагент ссылка строка</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>50</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ЗаявкаСсылкаСтрока" id="118">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заявка ссылка строка</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>50</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ДоговорСсылкаСтрока" id="119">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Договор ссылка строка</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>50</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ИдентификаторКлиента" id="120">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Идентификатор клиента</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>50</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ИдентификаторЗаявки" id="121">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Идентификатор заявки</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>50</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="Канал" id="122">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Канал</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>50</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ВидОбластиПокрытия" id="123">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вид области покрытия</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>50</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ИдентификаторОбластиПокрытия" id="124">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Идентификатор области покрытия</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>50</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ВидОперации" id="125">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вид операции</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>50</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ВидЗайма" id="126">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вид займа</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>50</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="СценарийСделки" id="127">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сценарий сделки</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>50</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="СуммаОформления" id="128">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сумма оформления</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>15</v8:Digits>
+					<v8:FractionDigits>2</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="СрокДней" id="129">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Срок дней</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ИдентификаторРешения" id="130">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Идентификатор решения</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>100</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ИдентификаторыОфертТекст" id="131">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Идентификаторы оферт текст</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ДатаОкончанияПокрытия" id="132">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дата окончания покрытия</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>30</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ПричинаОсвобождения" id="133">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Причина освобождения</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>50</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="КодСостоянияHTTP" id="134">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Код состояния HTTP</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ИсходВызова" id="135">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Исход вызова</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>100</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ТекстПредупреждения" id="136">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Текст предупреждения</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ТелоЗапросаТекст" id="137">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Тело запроса текст</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ТелоОтветаТекст" id="138">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Тело ответа текст</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ПоследнийОтветПодбораТекст" id="139">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Последний ответ подбора текст</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ЛогДействий" id="140">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Лог действий</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ЗаполнятьТолькоПустые" id="159">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнять только пустые</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ОписаниеПодобранныхДанных" id="160">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Описание подобранных данных</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ПрименитьСценарий" id="141">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Применить сценарий</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ПрименитьСценарий</Action>
+		</Command>
+		<Command name="ЗаполнитьИзСсылок" id="142">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заполнить из ссылок</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ЗаполнитьИзСсылок</Action>
+		</Command>
+		<Command name="ПодобратьДанныеИзИБ" id="161">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подобрать данные из ИБ</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ПодобратьДанныеИзИБ</Action>
+		</Command>
+		<Command name="СгенерироватьТестовыеИдентификаторы" id="162">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Сгенерировать GUID</v8:content>
+				</v8:item>
+			</Title>
+			<Action>СгенерироватьТестовыеИдентификаторы</Action>
+		</Command>
+		<Command name="ВыполнитьПодборОферт" id="143">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>1. offerings/list</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ВыполнитьПодборОферт</Action>
+		</Command>
+		<Command name="ПодставитьИдентификаторРешения" id="144">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подставить decision_id из list</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ПодставитьИдентификаторРешения</Action>
+		</Command>
+		<Command name="ПодставитьИдентификаторыОферт" id="145">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Взять все offer_id из list</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ПодставитьИдентификаторыОферт</Action>
+		</Command>
+		<Command name="ВыполнитьВыборОферт" id="146">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>2. offerings/select</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ВыполнитьВыборОферт</Action>
+		</Command>
+		<Command name="ВыполнитьОсвобождениеВыбора" id="147">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>3. offerings/release</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ВыполнитьОсвобождениеВыбора</Action>
+		</Command>
+		<Command name="ОчиститьРезультат" id="148">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Очистить результат</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ОчиститьРезультат</Action>
+		</Command>
+	</Commands>
+</Form>
