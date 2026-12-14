@@ -30,4 +30,4 @@
 
 После merge !7398 в conf-main main и обновления ИБ. Авто на **1.2.2129.0** или вручную.
 
-Сборка: TB-PC, `vrunner compileexttocfe`, tip tb_ext `2218e66989`.
+Сборка: TB-PC, `vrunner compileexttocfe`, tip tb_ext (после Sonar smells ЖР).
