@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+
+	<Document uuid="f576540f-1bd1-4c12-92f5-51f7d2cab044">
+		<InternalInfo>
+			<xr:GeneratedType name="DocumentObject.ЗаявкаНаВыдачуЗайма" category="Object">
+				<xr:TypeId>cded0057-74b4-436b-9375-46110301c867</xr:TypeId>
+				<xr:ValueId>d8fa53ca-be8e-4cbc-b854-111a6e224d38</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="DocumentRef.ЗаявкаНаВыдачуЗайма" category="Ref">
+				<xr:TypeId>3ed1422e-6c4a-4211-b974-bee4b2fdc613</xr:TypeId>
+				<xr:ValueId>cf2a3cb1-8bc8-4081-a4bd-cbe9507b5a6f</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="DocumentSelection.ЗаявкаНаВыдачуЗайма" category="Selection">
+				<xr:TypeId>ce8e07aa-8631-4767-9d92-f8d9c1ba9c1b</xr:TypeId>
+				<xr:ValueId>192dd848-dd95-4060-a52c-44aa043317cc</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="DocumentList.ЗаявкаНаВыдачуЗайма" category="List">
+				<xr:TypeId>f8665bc0-180a-40d6-ba85-d0b9e9d6e3a0</xr:TypeId>
+				<xr:ValueId>60379cf0-8f07-49ed-8309-ff8271dfae54</xr:ValueId>
+			</xr:GeneratedType>
+			<xr:GeneratedType name="DocumentManager.ЗаявкаНаВыдачуЗайма" category="Manager">
+				<xr:TypeId>35c1b472-c0b6-447d-8099-79f45297d2de</xr:TypeId>
+				<xr:ValueId>8542d0f3-22bf-4bc6-800f-83dd9c616d32</xr:ValueId>
+			</xr:GeneratedType>
+		</InternalInfo>
+
+		<Properties>
+
+			<ObjectBelonging>Adopted</ObjectBelonging>
+
+			<Name>ЗаявкаНаВыдачуЗайма</Name>
+
+			<Comment/>
+
+			<ExtendedConfigurationObject>ee4ce413-66f8-4545-96a2-a9db2c715f3b</ExtendedConfigurationObject>
+
+			<RegisterRecords/>
+
+		</Properties>
+
+		<ChildObjects>
+
+			<Form>ПодборДополнительныхПродуктов</Form>
+
+			<Form>ПодборДополнительныхПродуктовКомбинации</Form>
+
+			<Form>ШагВыборДополнительныхПродуктов</Form>
+
+		</ChildObjects>
+
+	</Document>
+
+</MetaDataObject>
+
