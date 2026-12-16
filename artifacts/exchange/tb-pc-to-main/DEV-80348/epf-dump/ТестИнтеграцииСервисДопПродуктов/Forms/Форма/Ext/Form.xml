@@ -210,6 +210,10 @@
 									<ContextMenu name="ИдентификаторПодразделенияКонтекстноеМеню" id="289"/>
 									<ExtendedTooltip name="ИдентификаторПодразделенияРасширеннаяПодсказка" id="290"/>
 								</InputField>
+								<Button name="ПодставитьПодразделение" id="291">
+									<CommandName>Form.Command.ПодставитьПодразделение</CommandName>
+									<ExtendedTooltip name="ПодставитьПодразделениеРасширеннаяПодсказка" id="292"/>
+								</Button>
 							</ChildItems>
 						</UsualGroup>
 						<UsualGroup name="ГруппаПодбор2" id="38">
@@ -1427,6 +1431,21 @@
 				</v8:item>
 			</Title>
 			<Action>ПолучитьЧерныйСписок</Action>
+		</Command>
+		<Command name="ПодставитьПодразделение" id="229">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подставить subdivision из ИБ</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>GUID подразделения из заявки или договора/транша (scope_id)</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПодставитьПодразделение</Action>
 		</Command>
 	</Commands>
 </Form>
