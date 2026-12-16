@@ -52,3 +52,12 @@
 1. `2. offerings/select (пересчёт)` — `deal_context`, без `accepted_decision_id` → `outcome=recalculated`, новый `decision_id` (кладётся в `accepted_decision_id`; `decision_id` с list не затирается).
 2. `2b. offerings/select (бронь, 2 шага)` — автоматически шаг 1 + шаг 2: исходный `decision_id` из list + `accepted_decision_id` → бронь. Признак успеха: `activations[].state=reserved` (не `reservation_created`). Заполняются `selection_id` и `activation_id`.
 3. PharmIQ / cashback: `Подставить registry_data PharmIQ` (нужны `activation_id`, `client_full_name`, `client_phone`) → затем `4. sales/confirm`.
+
+## Confirm 422 fix (parties + registry)
+
+Симптом: `4. sales/confirm` → HTTP 422 `VALIDATION_ERROR`, details про partner/seller;
+в форме `registry_data` иногда только ФИО+телефон без `activation_id`/`schema_code`.
+
+Исправление в EPF:
+- Confirm собирает полный `parties.customer` + `parties.seller` по канону S-09 (тестовый снимок продавца).
+- `registry_data` PharmIQ — массив с `activation_id`, `schema_code`, ФИО, телефоном; перед confirm дозаполняется, если поле дырявое.

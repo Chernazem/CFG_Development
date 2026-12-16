@@ -67,3 +67,17 @@ select по-прежнему шлёт `ends_at` с `+03:00` локально (о
 `subdivision` (GUID подразделения) и поля list: client_ref, requested_amount, term_days,
 operation_kind, loan_kind. Они уходят в `deal_context`. Без subdivision select не уйдёт
 на сервис (локальная проверка). `standalone` — без `deal_context`.
+
+## sales/confirm (PharmIQ)
+
+422 VALIDATION_ERROR / ERP_SNAPSHOT_INCOMPLETE по partner/seller — в теле не было полного `parties`.
+
+Обработка на confirm всегда шлёт:
+- `parties.customer`: client_ref, guid, full_name, inn, legal_or_physical, birth_date, gender
+- `parties.seller`: guid, full_name, inn, kpp, bank_*, subdivision_* (тестовый снимок; subdivision_guid из поля формы)
+- `registry_data`: массив `[{activation_id, schema_code=pharmiq, client_full_name, client_phone}]`
+
+Перед confirm, если registry пустой/без activation_id — дозаполняется из полей формы автоматически.
+Кнопка «Подставить registry_data PharmIQ» делает то же явно.
+
+В «Тело запроса» после вызова должны быть `external_ref`, `parties.customer`, `parties.seller`, `registry_data` — не один плоский объект PharmIQ.
