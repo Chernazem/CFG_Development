@@ -46,9 +46,8 @@
 ## ends_at
  `yyyy-MM-dd` + clamp в будущее (иначе сервис `422 VALIDATION_ERROR`).
 
-## Режим select (integration_mode)
+## Контракт select (инструкция сервиса)
 
-- `dual_write` (по умолчанию) — как DualWrite: без `accepted_decision_id`, ответ `recalculated` / без брони.
-- `service_primary` — в тело: `integration_mode`, `accepted_decision_id`, `create_reservation=true`; заголовок `X-TB-Integration-Mode`. Ожидаем `activations` / `activation_id`.
-
-Если сервис ответит 422 на неизвестное поле — пришлите тело ошибки, подстроим контракт.
+1. `2. offerings/select (пересчёт)` — `deal_context`, без `accepted_decision_id` → `outcome=recalculated`, новый `decision_id` (кладётся в `accepted_decision_id`; `decision_id` с list не затирается).
+2. `2b. offerings/select (бронь, 2 шага)` — автоматически шаг 1 + шаг 2: исходный `decision_id` из list + `accepted_decision_id` → бронь. Признак успеха: `activations[].state=reserved` (не `reservation_created`). Заполняются `selection_id` и `activation_id`.
+3. PharmIQ / cashback: `Подставить registry_data PharmIQ` (нужны `activation_id`, `client_full_name`, `client_phone`) → затем `4. sales/confirm`.

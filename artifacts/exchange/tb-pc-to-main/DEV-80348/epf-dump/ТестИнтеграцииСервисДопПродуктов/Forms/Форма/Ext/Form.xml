@@ -389,6 +389,30 @@
 									<ContextMenu name="ИдентификаторРешенияКонтекстноеМеню" id="70"/>
 									<ExtendedTooltip name="ИдентификаторРешенияРасширеннаяПодсказка" id="71"/>
 								</InputField>
+								<InputField name="ПринятыйИдентификаторРешения" id="296">
+									<DataPath>ПринятыйИдентификаторРешения</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>accepted_decision_id</v8:content>
+										</v8:item>
+									</Title>
+									<Width>40</Width>
+									<ContextMenu name="ПринятыйИдентификаторРешенияКонтекстноеМеню" id="297"/>
+									<ExtendedTooltip name="ПринятыйИдентификаторРешенияРасширеннаяПодсказка" id="298"/>
+								</InputField>
+								<InputField name="ИдентификаторВыбора" id="299">
+									<DataPath>ИдентификаторВыбора</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>selection_id</v8:content>
+										</v8:item>
+									</Title>
+									<Width>40</Width>
+									<ContextMenu name="ИдентификаторВыбораКонтекстноеМеню" id="300"/>
+									<ExtendedTooltip name="ИдентификаторВыбораРасширеннаяПодсказка" id="301"/>
+								</InputField>
 								<InputField name="ДатаОкончанияПокрытия" id="72">
 									<DataPath>ДатаОкончанияПокрытия</DataPath>
 									<Title>
@@ -446,6 +470,14 @@
 								<Button name="ВыполнитьВыборОферт" id="87">
 									<CommandName>Form.Command.ВыполнитьВыборОферт</CommandName>
 									<ExtendedTooltip name="ВыполнитьВыборОфертРасширеннаяПодсказка" id="88"/>
+								</Button>
+								<Button name="ВыполнитьВыборОфертСБронью" id="302">
+									<CommandName>Form.Command.ВыполнитьВыборОфертСБронью</CommandName>
+									<ExtendedTooltip name="ВыполнитьВыборОфертСБроньюРасширеннаяПодсказка" id="303"/>
+								</Button>
+								<Button name="ПодставитьПринятоеРешениеИзОтвета" id="304">
+									<CommandName>Form.Command.ПодставитьПринятоеРешениеИзОтвета</CommandName>
+									<ExtendedTooltip name="ПодставитьПринятоеРешениеИзОтветаРасширеннаяПодсказка" id="305"/>
 								</Button>
 								<Button name="ВыполнитьОсвобождениеВыбора" id="89">
 									<CommandName>Form.Command.ВыполнитьОсвобождениеВыбора</CommandName>
@@ -527,6 +559,34 @@
 									</Button>
 					</ChildItems>
 				</UsualGroup>
+								<InputField name="КлиентФИО" id="306">
+									<DataPath>КлиентФИО</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>client_full_name</v8:content>
+										</v8:item>
+									</Title>
+									<Width>30</Width>
+									<ContextMenu name="КлиентФИОКонтекстноеМеню" id="307"/>
+									<ExtendedTooltip name="КлиентФИОРасширеннаяПодсказка" id="308"/>
+								</InputField>
+								<InputField name="КлиентТелефон" id="309">
+									<DataPath>КлиентТелефон</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>client_phone</v8:content>
+										</v8:item>
+									</Title>
+									<Width>20</Width>
+									<ContextMenu name="КлиентТелефонКонтекстноеМеню" id="310"/>
+									<ExtendedTooltip name="КлиентТелефонРасширеннаяПодсказка" id="311"/>
+								</InputField>
+								<Button name="ПодставитьRegistryDataPharmIQ" id="312">
+									<CommandName>Form.Command.ПодставитьRegistryDataPharmIQ</CommandName>
+									<ExtendedTooltip name="ПодставитьRegistryDataPharmIQРасширеннаяПодсказка" id="313"/>
+								</Button>
 								<InputField name="ТекстДанныхРеестра" id="261">
 									<DataPath>ТекстДанныхРеестра</DataPath>
 									<Title>
@@ -1225,6 +1285,66 @@
 				</v8:NumberQualifiers>
 			</Type>
 		</Attribute>
+		<Attribute name="ПринятыйИдентификаторРешения" id="212">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>accepted_decision_id</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>100</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ИдентификаторВыбора" id="213">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>selection_id</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>100</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="КлиентФИО" id="214">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>ФИО клиента (PharmIQ)</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>200</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="КлиентТелефон" id="215">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Телефон клиента (PharmIQ)</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>50</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
 		<Attribute name="ТекстДанныхРеестра" id="203">
 			<Title>
 				<v8:item>
@@ -1384,7 +1504,7 @@
 			<Title>
 				<v8:item>
 					<v8:lang>ru</v8:lang>
-					<v8:content>2. offerings/select</v8:content>
+					<v8:content>2. offerings/select (пересчёт)</v8:content>
 				</v8:item>
 			</Title>
 			<Action>ВыполнитьВыборОферт</Action>
@@ -1502,6 +1622,45 @@
 				</v8:item>
 			</ToolTip>
 			<Action>ПодставитьПодразделение</Action>
+		</Command>
+		<Command name="ВыполнитьВыборОфертСБронью" id="230">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>2b. offerings/select (бронь, 2 шага)</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>1) select+deal_context → accepted_decision_id; 2) тот же list decision_id + accepted → state=reserved</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ВыполнитьВыборОфертСБронью</Action>
+		</Command>
+		<Command name="ПодставитьПринятоеРешениеИзОтвета" id="231">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подставить accepted_decision_id из ответа</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ПодставитьПринятоеРешениеИзОтвета</Action>
+		</Command>
+		<Command name="ПодставитьRegistryDataPharmIQ" id="232">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подставить registry_data PharmIQ</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>activation_id + schema_code=pharmiq + client_full_name + client_phone</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ПодставитьRegistryDataPharmIQ</Action>
 		</Command>
 	</Commands>
 </Form>
