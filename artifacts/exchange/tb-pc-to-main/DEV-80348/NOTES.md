@@ -41,3 +41,6 @@
 
 - Каталог: https://github.com/Chernazem/CFG_Development/tree/main/artifacts/exchange/tb-pc-to-main/DEV-80348
 - EPF (Download / raw): https://github.com/Chernazem/CFG_Development/raw/main/artifacts/exchange/tb-pc-to-main/DEV-80348/%D0%A2%D0%B5%D1%81%D1%82%D0%98%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B0%D1%86%D0%B8%D0%B8%D0%A1%D0%B5%D1%80%D0%B2%D0%B8%D1%81%D0%94%D0%BE%D0%BF%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2.epf
+
+## ends_at
+ `yyyy-MM-dd` + clamp в будущее (иначе сервис `422 VALIDATION_ERROR`).
