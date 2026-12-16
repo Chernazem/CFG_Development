@@ -2,8 +2,8 @@
 
 Не для GitLab product. Канон: этот каталог обмена.
 
-Дата исходников: 2026-12-16, `b5f2bc0` (integration_mode на select) + hygiene LSP (`Возврат` в тихом helper activation_id)
-Дата сборки: 2026-12-16 13:05 (TB-PC), `vrunner compileepf` OK
+Дата исходников: 2026-12-16, двухшаговый select + PharmIQ (`6c2a302`) + LSP hyphen в комментарии брони
+Дата сборки: 2026-12-16 13:28 (TB-PC), `vrunner compileepf` OK, размер 29195
 Платформа: 8.3.27.1936. ИБ: файловая `DEV-80346/local-ci`.
 
 ## Зачем
@@ -33,8 +33,9 @@
 1. Открыть EPF, сценарий ТраншКЛ / обычная выдача.
 2. Нажать «Подставить subdivision из ИБ» (или заполнить GUID вручную).
 3. list → подставить decision_id / offer_ids.
-4. `integration_mode`: `dual_write` (по умолчанию) или `service_primary`.
-5. select. В «Тело запроса»: `deal_context`; при `service_primary` ещё `integration_mode`, `accepted_decision_id`, `create_reservation`. HTTP не 409 DEAL_CONTEXT_REQUIRED.
+4. `2. offerings/select (пересчёт)` — в теле `deal_context`, без `accepted_decision_id`. HTTP не 409. Поле `accepted_decision_id` заполняется из ответа; `decision_id` с list не затирается.
+5. `2b. offerings/select (бронь)` — шаг 1 + шаг 2: list `decision_id` + `accepted_decision_id`. Успех: `activations[].state=reserved`.
+6. Для PharmIQ: `Подставить registry_data PharmIQ` (activation_id, ФИО, телефон) → `4. sales/confirm`.
 
 ## Скачать
 
