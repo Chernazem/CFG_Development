@@ -44,3 +44,10 @@
 
 ## ends_at
  `yyyy-MM-dd` + clamp в будущее (иначе сервис `422 VALIDATION_ERROR`).
+
+## Режим select (integration_mode)
+
+- `dual_write` (по умолчанию) — как DualWrite: без `accepted_decision_id`, ответ `recalculated` / без брони.
+- `service_primary` — в тело: `integration_mode`, `accepted_decision_id`, `create_reservation=true`; заголовок `X-TB-Integration-Mode`. Ожидаем `activations` / `activation_id`.
+
+Если сервис ответит 422 на неизвестное поле — пришлите тело ошибки, подстроим контракт.

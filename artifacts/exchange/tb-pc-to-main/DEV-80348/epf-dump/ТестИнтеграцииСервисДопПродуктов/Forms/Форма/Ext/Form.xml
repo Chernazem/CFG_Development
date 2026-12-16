@@ -336,6 +336,47 @@
 							<ShowTitle>false</ShowTitle>
 							<ExtendedTooltip name="ГруппаВыбор1РасширеннаяПодсказка" id="68"/>
 							<ChildItems>
+								<InputField name="РежимИнтеграцииСервиса" id="293">
+									<DataPath>РежимИнтеграцииСервиса</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>integration_mode</v8:content>
+										</v8:item>
+									</Title>
+									<Width>20</Width>
+									<DropListButton>true</DropListButton>
+									<ChoiceList>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>dual_write</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xs:string">dual_write</Value>
+											</xr:Value>
+										</xr:Item>
+										<xr:Item>
+											<xr:Presentation/>
+											<xr:CheckState>0</xr:CheckState>
+											<xr:Value xsi:type="FormChoiceListDesTimeValue">
+												<Presentation>
+													<v8:item>
+														<v8:lang>ru</v8:lang>
+														<v8:content>service_primary</v8:content>
+													</v8:item>
+												</Presentation>
+												<Value xsi:type="xs:string">service_primary</Value>
+											</xr:Value>
+										</xr:Item>
+									</ChoiceList>
+									<ContextMenu name="РежимИнтеграцииСервисаКонтекстноеМеню" id="294"/>
+									<ExtendedTooltip name="РежимИнтеграцииСервисаРасширеннаяПодсказка" id="295"/>
+								</InputField>
 								<InputField name="ИдентификаторРешения" id="69">
 									<DataPath>ИдентификаторРешения</DataPath>
 									<Title>
@@ -929,6 +970,21 @@
 					<v8:FractionDigits>0</v8:FractionDigits>
 					<v8:AllowedSign>Any</v8:AllowedSign>
 				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="РежимИнтеграцииСервиса" id="211">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Режим интеграции (select)</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>50</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
 			</Type>
 		</Attribute>
 		<Attribute name="ИдентификаторРешения" id="130">
