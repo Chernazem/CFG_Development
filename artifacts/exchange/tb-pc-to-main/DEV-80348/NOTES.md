@@ -1,8 +1,9 @@
-﻿# DEV-80348 — ТестИнтеграцииСервисДопПродуктов (deal_context)
+# DEV-80348 — ТестИнтеграцииСервисДопПродуктов (deal_context)
 
 Не для GitLab product. Канон: этот каталог обмена.
 
-Дата: 2026-12-16
+Дата исходников: 2026-12-16 (main ПК)
+Дата сборки: 2026-12-16 (TB-PC), compileepf OK
 
 ## Зачем
 
@@ -21,7 +22,8 @@
 ## Файлы
 
 - `epf-dump/` — исходники
-- `ТестИнтеграцииСервисДопПродуктов.epf` — после сборки на TB-PC
+- `ТестИнтеграцииСервисДопПродуктов.epf` — собрано на TB-PC (`vrunner compileepf`, платформа 8.3.27.1936)
+- Копия `.epf` также в `epf-dump/`
 
 ## Как проверить
 
@@ -29,3 +31,11 @@
 2. Заполнить `subdivision` GUID реального подразделения.
 3. list → подставить decision_id / offer_ids → select.
 4. В «Тело запроса» должен быть `deal_context`; HTTP не 409 DEAL_CONTEXT_REQUIRED.
+
+## Скачать
+
+После push в CFG_Development / main:
+
+- Каталог: https://github.com/Chernazem/CFG_Development/tree/main/artifacts/exchange/tb-pc-to-main/DEV-80348
+- EPF (Download / raw): https://github.com/Chernazem/CFG_Development/raw/main/artifacts/exchange/tb-pc-to-main/DEV-80348/%D0%A2%D0%B5%D1%81%D1%82%D0%98%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B0%D1%86%D0%B8%D0%B8%D0%A1%D0%B5%D1%80%D0%B2%D0%B8%D1%81%D0%94%D0%BE%D0%BF%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2.epf
+- Blob: https://github.com/Chernazem/CFG_Development/blob/main/artifacts/exchange/tb-pc-to-main/DEV-80348/%D0%A2%D0%B5%D1%81%D1%82%D0%98%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B0%D1%86%D0%B8%D0%B8%D0%A1%D0%B5%D1%80%D0%B2%D0%B8%D1%81%D0%94%D0%BE%D0%BF%D0%9F%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2.epf
