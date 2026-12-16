@@ -2,9 +2,9 @@
 
 Не для GitLab product. Канон: этот каталог обмена.
 
-Дата исходников: 2026-12-16, tip `78eaf16` + hygiene LSP (yyyy-MM-dd / clamp ends_at)
-Дата сборки: 2026-12-16 12:24 (TB-PC), `vrunner compileepf` OK после clamp ends_at
-Платформа: 8.3.27.1936. ИБ: файловая `DEV-80346/local-ci` (ИБ `DEV-80348` в этот момент была занята UpdateConfig/LoadCfg).
+Дата исходников: 2026-12-16, `b5f2bc0` (integration_mode на select) + hygiene LSP (`Возврат` в тихом helper activation_id)
+Дата сборки: 2026-12-16 13:05 (TB-PC), `vrunner compileepf` OK
+Платформа: 8.3.27.1936. ИБ: файловая `DEV-80346/local-ci`.
 
 ## Зачем
 
@@ -32,8 +32,9 @@
 
 1. Открыть EPF, сценарий ТраншКЛ / обычная выдача.
 2. Нажать «Подставить subdivision из ИБ» (или заполнить GUID вручную).
-3. list → подставить decision_id / offer_ids → select.
-4. В «Тело запроса» должен быть `deal_context`; HTTP не 409 DEAL_CONTEXT_REQUIRED.
+3. list → подставить decision_id / offer_ids.
+4. `integration_mode`: `dual_write` (по умолчанию) или `service_primary`.
+5. select. В «Тело запроса»: `deal_context`; при `service_primary` ещё `integration_mode`, `accepted_decision_id`, `create_reservation`. HTTP не 409 DEAL_CONTEXT_REQUIRED.
 
 ## Скачать
 
