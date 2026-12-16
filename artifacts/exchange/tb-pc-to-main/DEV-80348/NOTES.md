@@ -1,9 +1,9 @@
-﻿# DEV-80348 — ТестИнтеграцииСервисДопПродуктов (deal_context)
+# DEV-80348 — ТестИнтеграцииСервисДопПродуктов (deal_context)
 
 Не для GitLab product. Канон: этот каталог обмена.
 
-Дата исходников: 2026-12-16, двухшаговый select + PharmIQ (`6c2a302`) + LSP hyphen в комментарии брони
-Дата сборки: 2026-12-16 13:28 (TB-PC), `vrunner compileepf` OK, размер 29195
+Дата исходников: 2026-12-16, parties.seller + registry_data PharmIQ на confirm (e38b5f1)
+Дата сборки: 2026-12-16 14:11 (TB-PC), vrunner compileepf OK, размер 30133; исходники SHA e38b5f1aa931449dcb14a192fb6a4d3b45bdfe8d
 Платформа: 8.3.27.1936. ИБ: файловая `DEV-80346/local-ci`.
 
 ## Зачем
@@ -61,3 +61,12 @@
 Исправление в EPF:
 - Confirm собирает полный `parties.customer` + `parties.seller` по канону S-09 (тестовый снимок продавца).
 - `registry_data` PharmIQ — массив с `activation_id`, `schema_code`, ФИО, телефоном; перед confirm дозаполняется, если поле дырявое.
+
+## Пересборка после фикса parties/registry
+
+- Дата: 2026-12-16 14:11 (TB-PC)
+- Исходники: `e38b5f1aa931449dcb14a192fb6a4d3b45bdfe8d` (есть `СтороныПодтвержденияПродажИзФормы` / `ОбеспечитьRegistryDataPharmIQ`)
+- vrunner compileepf OK, размер 30133
+- Платформа 8.3.27.1936, ИБ `DEV-80346/local-ci`
+- В теле confirm: `parties.customer` + `parties.seller`, `registry_data` массив PharmIQ
+
