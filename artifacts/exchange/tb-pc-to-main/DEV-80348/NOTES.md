@@ -1,9 +1,9 @@
-# DEV-80348 — ТестИнтеграцииСервисДопПродуктов (deal_context)
+﻿# DEV-80348 — ТестИнтеграцииСервисДопПродуктов (deal_context)
 
 Не для GitLab product. Канон: этот каталог обмена.
 
-Дата исходников: 2026-12-16 (main ПК), tip `903f33a` (кнопка «Подставить subdivision из ИБ»)
-Дата сборки: 2026-12-16 11:19 (TB-PC), `vrunner compileepf` OK после кнопки subdivision
+Дата исходников: 2026-12-16, tip `78eaf16` + hygiene LSP (yyyy-MM-dd / clamp ends_at)
+Дата сборки: 2026-12-16 12:24 (TB-PC), `vrunner compileepf` OK после clamp ends_at
 Платформа: 8.3.27.1936. ИБ: файловая `DEV-80346/local-ci` (ИБ `DEV-80348` в этот момент была занята UpdateConfig/LoadCfg).
 
 ## Зачем
