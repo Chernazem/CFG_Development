@@ -42,7 +42,7 @@ description: >-
    - или [cursor.com/agents](https://cursor.com/agents), среда = My Machines / `TB-PC`.
 4. Вернуть пользователю URL агента и что считать готовым.
 5. Контролировать: MR, Jenkins, блокеры. Heartbeat Jenkins — как в `critical-flow.mdc`. Пользователю на ревью MR передавать после skill `task-implementation-review` на актуальном SHA (`.cursor/rules/task-implementation-review-gate.mdc`).
-6. **Jira:** при создании задачи в проекте DEV сразу указать исполнителя — Кузнецов Артем Данилович (`a.kuznecov@ftech.io`), если в постановке не назван другой (`.cursor/rules/jira-dev-default-assignee.mdc`). Статусы задач не менять (никаких workflow transitions). Комментарии и ссылки на MR — можно.
+6. **Jira:** при создании задачи в проекте DEV сразу указать исполнителя — Кузнецов Артем Данилович (`a.kuznecov@ftech.io`), если в постановке не назван другой (`.cursor/rules/jira-dev-default-assignee.mdc`), и команду «Команда последней надежды», если в постановке не названа другая (`.cursor/rules/jira-dev-default-team.mdc`). Статусы задач не менять (никаких workflow transitions). Комментарии и ссылки на MR — можно.
 
 Пример запуска:
 
