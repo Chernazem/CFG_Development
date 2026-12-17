@@ -1,0 +1,6 @@
+==== PID 6032 ====
+WINDOW Name=[КОПИЯ] «ПО Дистанционный помощник» /  Class=V8TopLevelFrameSDI ControlType=ControlType.Window
+ERR: Exception calling ".ctor" with "2" argument(s): "PropertyCondition value for property 'AutomationElementIdentifiers.ControlTypeProperty' must be 'ControlType'."
+==== PID 16860 ====
+WINDOW Name=[КОПИЯ] «ПО Дистанционный помощник» /  Class=V8TopLevelFrameSDI ControlType=ControlType.Window
+ERR: Exception calling ".ctor" with "2" argument(s): "PropertyCondition value for property 'AutomationElementIdentifiers.ControlTypeProperty' must be 'ControlType'."

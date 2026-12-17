@@ -1,0 +1,20 @@
+==== modal pid=16860 title=1С:Предприятие ====
+  [ControlType.ToolBar] id= name=Главное меню
+  [ControlType.Button] id= name=Закрыть
+  [ControlType.Text] id= name=К сожалению, возникла непредвиденная ошибка
+
+Попробуйте повторить операцию.
+Если ошибка повторится, попробуйте перезапустить приложение или обратитесь к администратору приложения или техническому специалисту.
+  [ControlType.Button] id= name=OK
+  [ControlType.Hyperlink] id= name=Сформировать отчет об ошибке
+  [ControlType.Text] id= name=Сообщения
+==== modal pid=6032 title=1С:Предприятие ====
+  [ControlType.ToolBar] id= name=Главное меню
+  [ControlType.Button] id= name=Закрыть
+  [ControlType.Text] id= name=К сожалению, возникла непредвиденная ошибка
+
+Попробуйте повторить операцию.
+Если ошибка повторится, попробуйте перезапустить приложение или обратитесь к администратору приложения или техническому специалисту.
+  [ControlType.Button] id= name=OK
+  [ControlType.Hyperlink] id= name=Сформировать отчет об ошибке
+  [ControlType.Text] id= name=Сообщения

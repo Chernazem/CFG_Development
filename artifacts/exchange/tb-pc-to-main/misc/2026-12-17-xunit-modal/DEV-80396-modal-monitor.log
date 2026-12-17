@@ -1,0 +1,8 @@
+﻿18:01:46 monitor start task=DEV-80396
+18:02:16 candidate pid=16964 enabled=False title=ТБ
+18:02:26 candidate pid=16964 enabled=True title=1С:Предприятие
+18:02:26 screenshot D:\Dev Projects\TB\DEV-80396\local-ci\modal-180226-pid16964.png
+18:02:27 MODAL TEXT saved D:\Dev Projects\TB\DEV-80396\local-ci\modal-text-180227-pid16964.txt
+18:02:29 clicked OK
+18:02:31 rununit.done seen; monitor exit
+18:02:31 monitor end

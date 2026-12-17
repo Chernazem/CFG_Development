@@ -1,0 +1,8 @@
+﻿17:59:33 monitor start task=DEV-80380
+18:00:02 candidate pid=11692 enabled=False title=[КОПИЯ] «ПО Дистанционный помощник» / 
+18:00:14 candidate pid=11692 enabled=True title=1С:Предприятие
+18:00:14 screenshot D:\Dev Projects\TB\DEV-80380\local-ci\modal-180014-pid11692.png
+18:00:14 MODAL TEXT saved D:\Dev Projects\TB\DEV-80380\local-ci\modal-text-180014-pid11692.txt
+18:00:16 clicked OK
+18:01:28 rununit.done seen; monitor exit
+18:01:28 monitor end
