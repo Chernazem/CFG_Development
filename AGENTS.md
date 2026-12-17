@@ -4,7 +4,7 @@
 
 | Что меняем | Куда | Какой флоу |
 |------------|------|------------|
-| `.cursor/rules/`, `.cursor/skills/`, `tools/scripts/`, `docs/setup/`, этот файл | корень, `CFG_Development` | `.cursor/rules/workspace.mdc`. Без ключа `DEV-*`, LSP, Unit, Jenkins, Sonar |
+| `.cursor/rules/`, `.cursor/skills/`, `tools/scripts/`, `docs/setup/`, этот файл | корень, `CFG_Development` | `.cursor/rules/workspace.mdc`. Без ключа `DEV-*`, LSP, Unit, Jenkins, Sonar. Правила и skills — сразу commit и push в `origin/main` (`.cursor/rules/shell-rules-skills-push.mdc`) |
 | BSL, метаданные, тесты TB | `repos/conf-main` или его worktree | `.cursor/rules/critical-flow.mdc` и `repos/conf-main/AGENTS.md` |
 | Расширения | `repos/extensions` или его worktree | `critical-flow.mdc` и `AGENTS.md` этого репо |
 | OpenAPI | `repos/api-swagger` | `critical-flow.mdc` и `AGENTS.md` этого репо |
