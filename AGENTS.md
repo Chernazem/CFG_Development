@@ -21,7 +21,7 @@ Runbook'и LSP, Unit, Jenkins и сети — в [`docs/setup/`](docs/setup/). �
 | Аналитик | `1c-analyst`, `requirements-writer` | ТЗ, user stories; FNC/ARC — canvas |
 | Архитектор | `1c-architect` | Метаданные, интеграции, ADR |
 | Разработчик | `1c-developer` | BSL и формы в `repos/<id>/` |
-| Ревьюер | `1c-reviewer` | Ревью по rules целевого репо |
+| Ревьюер | `task-implementation-review`, `1c-reviewer` | Перед передачей MR пользователю — полный skill `task-implementation-review` (`.cursor/rules/task-implementation-review-gate.mdc`). `1c-reviewer` — короткий чеклист по ходу работы |
 | Тестировщик | `1c-tester` | `repos/<id>/tests/` |
 
 Маршрутизация ролей и места артефактов — `.cursor/rules/multi-agent.mdc`. Состав навыков — [`docs/setup/ai-rules.md`](docs/setup/ai-rules.md) и [`docs/setup/cc-1c-skills.md`](docs/setup/cc-1c-skills.md). Каталог `cf-*` / `db-*` / `form-*` вызывать по имени.
@@ -37,6 +37,7 @@ Runbook'и LSP, Unit, Jenkins и сети — в [`docs/setup/`](docs/setup/). �
 - Версию конфигурации (`Configuration.xml` → `<Version>`) в DEV-коммитах не поднимать: только релиз-менеджер при сборке релиза (`.cursor/rules/no-configuration-version-bump.mdc`).
 - Секреты только в `.env`, `.env.*`, `secrets/`, `credentials.*` корня workspace. В правила, логи и MR их не копировать.
 - Локальные тестовые EPF не коммитить в product git (`conf-main` / `extensions`): только `artifacts/exchange` или тестовое расширение — `.cursor/rules/no-local-epf-in-product-repos.mdc`, `docs/setup/local-test-epf.md`.
+- Продуктовый MR передавать пользователю на ревью только после skill `task-implementation-review` на актуальном SHA (`.cursor/rules/task-implementation-review-gate.mdc`).
 
 ## Приоритет правил
 

@@ -34,6 +34,8 @@ description: >-
 
 ## Handoff
 
-После реализации — предложить ревью (`1c-reviewer`) и тесты (`1c-tester`).
+После реализации — тесты (`1c-tester`). Короткий чеклист `1c-reviewer` можно пройти по ходу работы.
 
-Готовность MR по critical-flow: локальные проверки + Jenkins + **зелёный SonarQube Quality Gate** (`docs/setup/sonarqube-quality-gate.md`). Красный QG — блокер merge.
+Готовность CI по critical-flow: локальные проверки + Jenkins + **зелёный SonarQube Quality Gate** (`docs/setup/sonarqube-quality-gate.md`). Красный QG — блокер merge.
+
+Перед передачей MR пользователю на ревью обязателен полный прогон `task-implementation-review` по актуальному SHA (`.cursor/rules/task-implementation-review-gate.mdc`). Чеклист `1c-reviewer` эту передачу не закрывает.

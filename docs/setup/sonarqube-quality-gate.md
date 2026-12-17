@@ -20,7 +20,7 @@
 | Сборка `UNSTABLE` из‑за QG при зелёных тестах | Тот же блокер — не закрывать задачу «потому что unit зелёный» |
 | Сборка ещё без stage Sonar | Продолжать heartbeat 30m, не объявлять готовность |
 
-Готовность задачи (critical-flow): локальные проверки + актуальный MR + Jenkins без падений/MR-only UNSTABLE **и** зелёный SonarQube Quality Gate.
+Готовность CI (critical-flow): локальные проверки + актуальный MR + Jenkins без падений/MR-only UNSTABLE **и** зелёный SonarQube Quality Gate. Передача MR пользователю на ревью — следующим шагом, после skill `task-implementation-review` на том же SHA (`.cursor/rules/task-implementation-review-gate.mdc`).
 
 ## Evidence в статусе / MR
 

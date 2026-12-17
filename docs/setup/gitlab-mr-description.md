@@ -40,6 +40,7 @@ Jira: [DEV-XXXXXX](...)
 - LSP / local Unit — факт.
 - Jenkins — номер сборки, итог, ссылка; если UNSTABLE — одна фраза: наши тесты или фон/main.
 - Sonar QG — OK/ERROR + ссылка.
+- Перед передачей MR пользователю на ревью — одна строка: `task-implementation-review`, проверенный SHA, итог. Полный отчёт остаётся в чате (`.cursor/rules/task-implementation-review-gate.mdc`).
 ```
 
 Заголовок MR по-прежнему с ключом `DEV-XXXXXX` (`.cursor/rules/dev-task-key-required.mdc`).

@@ -26,7 +26,7 @@ description: >-
 | Аналитик | `1c-analyst`, `requirements-writer` | worker, без правок `src/` |
 | Архитектор | `1c-architect` | worker |
 | Разработчик | `1c-developer`, `1c-test-first-development` | worker, один `repos/<id>/` за итерацию |
-| Ревьюер | `1c-reviewer` | worker |
+| Ревьюер | `task-implementation-review` | worker, до передачи MR пользователю |
 | Тестировщик | `1c-tester` | worker |
 
 ## Как запускать работу
@@ -41,7 +41,7 @@ description: >-
    - из этого чата — `tools/scripts/launch-tb-machine-agent.ps1` (`-RepoId` задаёт целевой клон в промпте; dashboard может показывать только primary `1c/TB`);
    - или [cursor.com/agents](https://cursor.com/agents), среда = My Machines / `TB-PC`.
 4. Вернуть пользователю URL агента и что считать готовым.
-5. Контролировать: MR, Jenkins, блокеры. Heartbeat Jenkins — как в `critical-flow.mdc`.
+5. Контролировать: MR, Jenkins, блокеры. Heartbeat Jenkins — как в `critical-flow.mdc`. Пользователю на ревью MR передавать после skill `task-implementation-review` на актуальном SHA (`.cursor/rules/task-implementation-review-gate.mdc`).
 6. **Jira:** статусы задач не менять (никаких workflow transitions). Комментарии и ссылки на MR — можно.
 
 Пример запуска:

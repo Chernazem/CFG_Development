@@ -12,3 +12,4 @@ alwaysApply: true
 - При задаче на несколько репозиториев — явный план: порядок, зависимости, отдельные PR на репо.
 - ADR с влиянием на несколько конфигураций — `docs/decisions/`; только на одну — `repos/<id>/docs/decisions/`.
 - Ревьюер проверяет правила **целевого** репозитория, не только workspace.
+- Перед передачей MR пользователю на ревью — skill `task-implementation-review` (`.cursor/rules/task-implementation-review-gate.mdc`). `1c-reviewer` этот прогон не заменяет.
