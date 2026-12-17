@@ -33,6 +33,7 @@ Runbook'и LSP, Unit, Jenkins и сети — в [`docs/setup/`](docs/setup/). �
 - Один change set — один репозиторий, если нет явного кросс-репо плана.
 - Реализация, ревью, LSP и локальный Unit по контуру 1С — на `TB-PC` (`.cursor/rules/pm-orchestration.mdc`). EDT не используем.
 - Статусы Jira не менять (`.cursor/rules/jira-no-status-transitions.mdc`).
+- При создании задачи в проекте Jira DEV исполнитель по умолчанию — Кузнецов Артем Данилович (`a.kuznecov@ftech.io`), если в постановке не назван другой (`.cursor/rules/jira-dev-default-assignee.mdc`).
 - Ключ `DEV-XXXXXX` обязателен в продуктовых ветках, коммитах и MR (`.cursor/rules/dev-task-key-required.mdc`).
 - Версию конфигурации (`Configuration.xml` → `<Version>`) в DEV-коммитах не поднимать: только релиз-менеджер при сборке релиза (`.cursor/rules/no-configuration-version-bump.mdc`).
 - Секреты только в `.env`, `.env.*`, `secrets/`, `credentials.*` корня workspace. В правила, логи и MR их не копировать.
