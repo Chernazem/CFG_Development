@@ -16,7 +16,7 @@ description: >-
 ## Порядок работы
 
 1. Определить репозиторий (`manifest.yaml`, открытый файл, вопрос пользователю).
-2. Прочитать `repos/<id>/.cursor/rules/` и `repos/<id>/AGENTS.md`.
+2. Прочитать `repos/<id>/.cursor/rules/` и `repos/<id>/AGENTS.md`. Jira-задачу при старте перевести в «В работе» (`.cursor/rules/jira-no-status-transitions.mdc`).
 3. Прочитать ТЗ: `repos/<id>/docs/requirements/` и/или `docs/requirements/`, ADR при наличии.
 4. Найти существующие модули/паттерны; не дублировать общие процедуры.
 5. Реализовать минимальный рабочий инкремент **только в целевом репо**.
@@ -38,4 +38,4 @@ description: >-
 
 Готовность CI по critical-flow: локальные проверки + Jenkins + **зелёный SonarQube Quality Gate** (`docs/setup/sonarqube-quality-gate.md`). Красный QG — блокер merge.
 
-Перед передачей MR пользователю на ревью обязателен полный прогон `task-implementation-review` по актуальному SHA (`.cursor/rules/task-implementation-review-gate.mdc`). Чеклист `1c-reviewer` эту передачу не закрывает.
+Перед передачей MR пользователю на ревью обязателен полный прогон `task-implementation-review` по актуальному SHA (`.cursor/rules/task-implementation-review-gate.mdc`). Чеклист `1c-reviewer` эту передачу не закрывает. После успешного прогона статус Jira — «Проверка» (`.cursor/rules/jira-no-status-transitions.mdc`).

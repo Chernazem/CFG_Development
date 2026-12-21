@@ -25,7 +25,7 @@
 | `web-test-tb` | Нюансы web-test TB: одна browser-сессия, файловые `.mjs`, логин и открытие EPF. |
 | `task-implementation-review` | Доказательное ревью реализации задачи/MR перед передачей MR пользователю. Обязательность — `.cursor/rules/task-implementation-review-gate.mdc`. |
 | `1c-query-execution-analysis` | Замер строк и времени по временным таблицам запроса 1С, поиск узких мест, сравнение результата до и после оптимизации. Его вызывает раздел 5 `task-implementation-review`. |
-| `jira-create-issue` | Заведение задачи в проекте DEV через MCP после подтверждения черновика. Статус задачи не менять даже по просьбе — `.cursor/rules/jira-no-status-transitions.mdc`. |
+| `jira-create-issue` | Заведение задачи в проекте DEV через MCP после подтверждения черновика. Статусы при создании не двигать; дальше — `.cursor/rules/jira-no-status-transitions.mdc`. |
 | `copy-tb-contract` | Перенос одного договора займа из `tb_copy` в `tb_demo` через OData: ссылки, проведение, сверка движений. `tb_copy` только читать. |
 
 Отдельский plugin также описывает OAuth MCP: GitLab, Jira, Confluence, Graylog (`plugin/mcp.json`). В этот workspace в `.cursor/mcp.json` добавлены Confluence и Graylog; GitLab/Jira обычно уже подключены как user MCP.
