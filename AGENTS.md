@@ -32,7 +32,7 @@ Runbook'и LSP, Unit, Jenkins и сети — в [`docs/setup/`](docs/setup/). �
 
 - Один change set — один репозиторий, если нет явного кросс-репо плана.
 - Реализация, ревью, LSP и локальный Unit по контуру 1С — на `TB-PC` (`.cursor/rules/pm-orchestration.mdc`). EDT не используем.
-- Статусы Jira: при взятии задачи — «В работе», после кода / MR / Jenkins / `task-implementation-review` — «Проверка». «Релиз подготовлен», «Выполнена» и «Отменена» не менять (`.cursor/rules/jira-no-status-transitions.mdc`).
+- Статусы Jira: при взятии задачи — «В работе», после кода / MR / Jenkins / `task-implementation-review` — «Проверка». При переводе в «В работе» срок исполнения — следующий будний день, первоначальная оценка — `1d`. «Релиз подготовлен», «Выполнена» и «Отменена» не менять (`.cursor/rules/jira-no-status-transitions.mdc`).
 - При создании задачи в проекте Jira DEV исполнитель по умолчанию — Кузнецов Артем Данилович (`a.kuznecov@ftech.io`), если в постановке не назван другой (`.cursor/rules/jira-dev-default-assignee.mdc`).
 - При создании задачи в проекте Jira DEV команда по умолчанию — «Команда последней надежды», если в постановке не названа другая (`.cursor/rules/jira-dev-default-team.mdc`).
 - Ключ `DEV-XXXXXX` обязателен в продуктовых ветках, коммитах и MR (`.cursor/rules/dev-task-key-required.mdc`).

@@ -16,7 +16,7 @@ description: >-
 ## Порядок работы
 
 1. Определить репозиторий (`manifest.yaml`, открытый файл, вопрос пользователю).
-2. Прочитать `repos/<id>/.cursor/rules/` и `repos/<id>/AGENTS.md`. Jira-задачу при старте перевести в «В работе» (`.cursor/rules/jira-no-status-transitions.mdc`).
+2. Прочитать `repos/<id>/.cursor/rules/` и `repos/<id>/AGENTS.md`. Jira-задачу при старте перевести в «В работе»: срок исполнения — следующий будний день, первоначальная оценка — `1d` (`.cursor/rules/jira-no-status-transitions.mdc`).
 3. Прочитать ТЗ: `repos/<id>/docs/requirements/` и/или `docs/requirements/`, ADR при наличии.
 4. Найти существующие модули/паттерны; не дублировать общие процедуры.
 5. Реализовать минимальный рабочий инкремент **только в целевом репо**.
