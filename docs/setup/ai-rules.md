@@ -10,7 +10,7 @@
 
 | Skill | Когда использовать |
 |-------|--------------------|
-| `1c-project-manager` | План и постановка задач; исполнители на My Machines worker, не локальные субагенты этого ПК. |
+| `1c-project-manager` | План и постановка задач; исполнители на My Machines worker, не локальные субагенты этого ПК. Сессии чатов и `status.md` — `docs/setup/chat-sessions.md`. |
 | `1c-queries` | Запросы к ИБ: MCP `execute_1c_query` или fallback `tools/scripts/query-1c-llm-requests.ps1`. |
 | `1c-external-epf-authoring` | Внешние обработки `epf`, структура выгрузки, `vrunner compileepf`. |
 | `1c-test-first-development` | Test-first доработки с YaxUnit; на TB-PC проверка кода — LSP, прогон — `invoke-conf-main-local-unit.ps1`. |

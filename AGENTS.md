@@ -26,6 +26,8 @@ Runbook'и LSP, Unit, Jenkins и сети — в [`docs/setup/`](docs/setup/). �
 
 Маршрутизация ролей и места артефактов — `.cursor/rules/multi-agent.mdc`. Состав навыков — [`docs/setup/ai-rules.md`](docs/setup/ai-rules.md) и [`docs/setup/cc-1c-skills.md`](docs/setup/cc-1c-skills.md). Каталог `cf-*` / `db-*` / `form-*` вызывать по имени.
 
+Большой проект (волна, несколько DEV, каталог анализа) вести короткими чатами. Живой статус — `docs/analysis/<Project>/status.md`. Когда открывать новую вкладку и какой стартовый промпт дать пользователю — [`docs/setup/chat-sessions.md`](docs/setup/chat-sessions.md) и `.cursor/rules/chat-sessions.mdc`.
+
 Перед push продуктовой ветки заполни [`docs/setup/pre-push-gate.md`](docs/setup/pre-push-gate.md). Описание продуктового MR — [`docs/setup/gitlab-mr-description.md`](docs/setup/gitlab-mr-description.md) (для читателя, который знает процесс только в общих чертах).
 
 ## Границы
@@ -41,6 +43,7 @@ Runbook'и LSP, Unit, Jenkins и сети — в [`docs/setup/`](docs/setup/). �
 - Локальные тестовые EPF не коммитить в product git (`conf-main` / `extensions`): только `artifacts/exchange` или тестовое расширение — `.cursor/rules/no-local-epf-in-product-repos.mdc`, `docs/setup/local-test-epf.md`.
 - Продуктовый MR передавать пользователю на ревью только после skill `task-implementation-review` на актуальном SHA (`.cursor/rules/task-implementation-review-gate.mdc`).
 - Отставание tip MR от `main` не более 3 суток не блокирует передачу на ревью, если упавшие тесты есть в падениях сборок `main`, завершённых до начала отставания (`.cursor/rules/mr-review-handoff-lag.mdc`).
+- Большой проект не продолжать месяцами в одном PM-чате: статус в `docs/analysis/<Project>/status.md`, смена вкладки — `.cursor/rules/chat-sessions.mdc`.
 
 ## Приоритет правил
 
