@@ -1,6 +1,6 @@
 ---
-description: Перед передачей MR пользователю на ревью обязателен skill task-implementation-review
-alwaysApply: true
+description: Перед передачей продуктового MR пользователю на ревью обязателен skill task-implementation-review. Читать, когда MR готов к ревью или пользователь просит передать его на проверку.
+alwaysApply: false
 ---
 
 # Ревью реализации перед передачей MR пользователю

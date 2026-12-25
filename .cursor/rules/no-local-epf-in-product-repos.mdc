@@ -1,6 +1,7 @@
 ---
-description: Локальные тестовые EPF не класть в GitLab conf-main/extensions — только artifacts или тестовое расширение
-alwaysApply: true
+description: Локальные тестовые EPF не класть в GitLab conf-main/extensions. Читать при сборке, коммите или передаче внешней обработки.
+alwaysApply: false
+globs: "**/*.epf,**/epf/**,artifacts/exchange/**"
 ---
 
 # Локальные обработки (EPF) не в product git

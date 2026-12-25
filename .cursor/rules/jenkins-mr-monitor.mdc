@@ -1,6 +1,6 @@
 ---
-description: После push в MR сразу ставить мониторинг Jenkins-сборки
-alwaysApply: true
+description: После push в продуктовый MR сразу ставить мониторинг Jenkins. Читать после каждого push в conf-main, extensions, api-swagger и их task-клонах.
+alwaysApply: false
 ---
 
 # Мониторинг Jenkins после push в MR
@@ -9,7 +9,7 @@ alwaysApply: true
 
 1. **Сразу** поднять heartbeat мониторинга внешней Jenkins-сборки (не ждать просьбы пользователя).
 2. Интервал: каждые **30 минут**, пока сборка не стартовала или `running` / `building`.
-3. В Cursor: Automation или `/loop 30m` (локально — monitored shell с sentinel).
+3. Тик мониторинга — Automation или monitored shell с sentinel. Модель на тик не будить и `/loop` с повторным входом в полный контекст чата не использовать. Длинные логи Jenkins/Allure писать в файл, в чат — номер сборки, SHA и путь.
 4. Terminal result (`SUCCESS` / `FAILED` / `UNSTABLE` / `ABORTED`) разобрать **один раз**, сообщить в чат, при необходимости обновить MR, **остановить** мониторинг.
 5. Проверь **все** проблемные стадии и **SonarQube Quality Gate** (`waitForQualityGate`), даже при красном Unit. Нужен **OK**. При ERROR отдельно проверь новые замечания, дубли, покрытие и импорт отчётов. Собери исправления аналогичных мест по всему diff в один проверенный push. Сбой сборщика покрытия не лечить правкой BSL. См. `docs/setup/sonarqube-quality-gate.md`. После зелёного QG — `task-implementation-review` по critical-flow.
 6. Новая сборка после следующего push — **новый** цикл; ту же завершённую сборку повторно не анализировать.

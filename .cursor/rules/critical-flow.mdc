@@ -1,11 +1,12 @@
 ---
-description: Критичный flow разработки продуктовых репозиториев TB
-alwaysApply: true
+description: Обязательный чеклист продуктовой задачи TB. Читать целиком до правок, LSP, Unit, push и передачи MR в repos/conf-main, repos/extensions, repos/api-swagger и их task-клонах.
+globs: "repos/**"
+alwaysApply: false
 ---
 
 # Critical Flow TB
 
-Чеклист задач в продуктовых репозиториях `repos/<id>/` (`conf-main`, `extensions`, `api-swagger`) и их task-клонах. Правки оболочки `CFG_Development` (флоу, `.cursor/rules/`, `.cursor/skills/`, `tools/scripts/`, `docs/setup/`) этим списком не проводить.
+Читать целиком до первой правки продуктового репозитория. Чеклист задач в `repos/<id>/` (`conf-main`, `extensions`, `api-swagger`) и их task-клонах. Правки оболочки `CFG_Development` (флоу, `.cursor/rules/`, `.cursor/skills/`, `tools/scripts/`, `docs/setup/`) этим списком не проводить.
 
 Если конфликт с правилами целевого репозитория, приоритет у `repos/<id>/AGENTS.md` и `.cursor/rules/` этого репо. Подробности: `docs/setup/task-worktrees.md`, `docs/setup/lsp-task-clones.md`, `docs/setup/local-unit-ci.md`, `docs/setup/gitlab-mr-description.md`, `docs/setup/gitlab-mr-encoding.md`. Проверка кода — LSP (`docs/setup/lsp-task-clones.md`). Локальный Unit — `docs/setup/local-unit-ci.md`. Файл `docs/setup/edt-mcp.md` — архив, его шаги не выполнять.
 

@@ -12,7 +12,7 @@ description: >-
 
 Контрольная плоскость большого проекта — `docs/analysis/<Project>/status.md`, не память одного длинного чата. Этот чат — текущая сессия оркестрации. Код, LSP, локальный Unit, push и Jenkins на контуре 1С выполняются на **всегда включённой** машине через Cursor My Machines (`TB-PC`, корень `D:\Dev Projects\TB`), а не локальными субагентами этого IDE. EDT не используем.
 
-Сессии и смена вкладки — `.cursor/rules/chat-sessions.mdc` и `docs/setup/chat-sessions.md`.
+Сессии и смена вкладки — `.cursor/rules/chat-sessions.mdc` и `docs/setup/chat-sessions.md`. Полный critical-flow, мониторинг Jenkins и передача MR на ревью читать по `.cursor/rules/workspace.mdc` до соответствующего шага, не держать эти чеклисты в каждом ходе PM-чата.
 
 ## Что делает PM
 

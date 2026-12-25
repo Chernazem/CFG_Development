@@ -1,6 +1,6 @@
 ---
-description: Описания продуктовых GitLab MR — понятны человеку, знающему процесс только в общих чертах
-alwaysApply: true
+description: Описание продуктового GitLab MR для читателя, который знает процесс только в общих чертах. Читать при создании и каждом обновлении MR в conf-main, extensions, api-swagger.
+alwaysApply: false
 ---
 
 # Описание GitLab MR — для человека

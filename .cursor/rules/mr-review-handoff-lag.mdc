@@ -1,6 +1,6 @@
 ---
-description: Отставание tip MR от main до 3 суток не блокирует передачу на ревью
-alwaysApply: true
+description: Короткое отставание tip MR от main при передаче на ревью. Читать, когда продуктовый MR готовят к ревью и tip отстаёт от main.
+alwaysApply: false
 ---
 
 # Передача MR на ревью при коротком отставании от main

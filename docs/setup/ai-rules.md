@@ -6,6 +6,8 @@
 
 Дополнительный каталог XML/ИБ-операций: [`cc-1c-skills`](cc-1c-skills.md).
 
+Always-apply оболочки — короткий индекс в `.cursor/rules/workspace.mdc`. Чеклисты critical-flow, Jenkins, Jira, DWH, описания MR и ревью подключаются по делу, их полные тексты не должны попадать в каждый шаг чата.
+
 ## Навыки из `1c/ai_rules`
 
 | Skill | Когда использовать |

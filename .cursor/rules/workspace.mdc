@@ -1,20 +1,29 @@
 ﻿---
-description: Оболочка CFG_Development — канон флоу, skills, скриптов и правил
+description: Короткий индекс оболочки CFG_Development; тяжёлые чеклисты читать по делу
 alwaysApply: true
 ---
 
 # Workspace CFG_Development
 
-Корень workspace — git `CFG_Development` (`git@github.com:Chernazem/CFG_Development.git`, ветка `main`). Это основной репозиторий флоу, skills, скриптов и правил. Исходники 1С в него не коммитить.
+Корень workspace — git `CFG_Development` (`git@github.com:Chernazem/CFG_Development.git`, ветка `main`). Исходники 1С сюда не коммитить. Код конфигураций — только `repos/<id>/` по `repos/manifest.yaml`.
 
-- Актуальность оболочки: `tools/scripts/update-cfg-development-shell.ps1` в старте задачи и раз в сутки на каждой машине (`docs/setup/shell-sync.md`). Это не обновление эталонов `repos/conf-main`, `repos/extensions`, `repos/api-swagger`. Между машинами оболочку возит git, не Яндекс.Диск.
-- Правки `.cursor/rules/`, `.cursor/skills/`, `tools/scripts/`, `docs/setup/`, корневого `AGENTS.md` коммитить только в `CFG_Development`. Чеклист `.cursor/rules/critical-flow.mdc` на такие правки не распространяется.
-- Правки `.cursor/rules/` и `.cursor/skills/` сразу коммитить и пушить в `origin/main`, не ждать отдельной команды (`.cursor/rules/shell-rules-skills-push.mdc`).
-- Передача продуктового MR на ревью при отставании tip от `main` — `.cursor/rules/mr-review-handoff-lag.mdc`.
-- Код конфигураций — только `repos/<id>/` по `repos/manifest.yaml`. **TB** = `conf-main`, **TB_ext** = `extensions`, **tb_api** = `api-swagger`. Для этого кода приоритет у `repos/<id>/AGENTS.md`.
-- Роли — корневой `AGENTS.md`. Каталог `cf-*` / `db-*` / `form-*` вызывать по имени (`docs/setup/cc-1c-skills.md`).
-- Один change set — один репозиторий, если задача не помечена как кросс-репозиторная.
-- Пути в скриптах и docs — от корня текущего workspace. `D:\Dev Projects\TB` — только корень worker на TB-PC.
-- Чат остаётся в этом workspace: `.cursor/rules/keep-agent-in-workspace.mdc`.
-- Большой проект не держать месяцами в одной вкладке: статус в `docs/analysis/<Project>/status.md`, смена чата — `.cursor/rules/chat-sessions.mdc`.
-- Handoff EPF/CFE/логов TB-PC ↔ основной ПК — `artifacts/exchange/` (`.cursor/rules/tb-pc-artifacts-exchange.mdc`), не Яндекс.Диск и не GitLab product main.
+## Всегда
+- Оболочка: `tools/scripts/update-cfg-development-shell.ps1` в старте задачи и раз в сутки (`docs/setup/shell-sync.md`).
+- Роли и маршрутизация: корневой `AGENTS.md`.
+- Большой проект: `docs/analysis/<Project>/status.md` и `.cursor/rules/chat-sessions.mdc`.
+- Реализация 1С только на `TB-PC`: `.cursor/rules/pm-orchestration.mdc`.
+- Чат не переносить в worktree: `.cursor/rules/keep-agent-in-workspace.mdc`.
+- Правки `.cursor/rules/` и `.cursor/skills/` сразу commit и push в `origin/main`.
+
+## Читать до действия, не держать в каждом шаге
+- Продуктовая задача в `repos/<id>/` или `repos/DEV-*`: `.cursor/rules/critical-flow.mdc` и `AGENTS.md` целевого репо.
+- Ветка, коммит, push, MR продукта: `.cursor/rules/dev-task-key-required.mdc`, `.cursor/rules/no-configuration-version-bump.mdc`.
+- Статус Jira: `.cursor/rules/jira-no-status-transitions.mdc`.
+- Создание задачи DEV: `.cursor/rules/jira-dev-default-assignee.mdc`, `.cursor/rules/jira-dev-default-team.mdc`.
+- После push / описание MR: `.cursor/rules/jenkins-mr-monitor.mdc`, `.cursor/rules/gitlab-mr-description.mdc`.
+- Передача MR на ревью: `.cursor/rules/task-implementation-review-gate.mdc`, `.cursor/rules/mr-review-handoff-lag.mdc`.
+- DWH после смены полей/типов: `.cursor/rules/dwh-metadata-export.mdc`.
+- EPF/CFE/логи между машинами: `.cursor/rules/tb-pc-artifacts-exchange.mdc`, `.cursor/rules/no-local-epf-in-product-repos.mdc`.
+- Сеть `*.centrofinans.ru`: `.cursor/rules/codex-automations.mdc`.
+
+Пути в скриптах и docs — от корня текущего workspace. `D:\Dev Projects\TB` — только корень worker на TB-PC.

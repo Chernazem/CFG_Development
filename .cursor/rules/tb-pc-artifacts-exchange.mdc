@@ -1,6 +1,7 @@
 ---
-description: Обмен артефактами TB-PC ↔ основной ПК через artifacts/exchange (не Яндекс.Диск)
-alwaysApply: true
+description: Обмен EPF/CFE/логами между TB-PC и основным ПК через artifacts/exchange. Читать при handoff бинарников, логов или zip между машинами.
+alwaysApply: false
+globs: artifacts/exchange/**
 ---
 
 # Обмен артефактами TB-PC ↔ основной ПК

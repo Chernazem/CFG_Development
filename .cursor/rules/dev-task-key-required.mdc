@@ -1,6 +1,7 @@
 ---
-description: Обязательный ключ Jira DEV-XXXXXX в ветках, коммитах и MR
-alwaysApply: true
+description: Ключ Jira DEV-XXXXXX обязателен в продуктовых ветках, коммитах и MR. Читать перед checkout, commit, push и созданием MR в conf-main, extensions, api-swagger и их task-клонах.
+alwaysApply: false
+globs: "repos/conf-main/**,repos/extensions/**,repos/api-swagger/**,repos/DEV-*/**"
 ---
 
 # Ключ DEV-задачи обязателен

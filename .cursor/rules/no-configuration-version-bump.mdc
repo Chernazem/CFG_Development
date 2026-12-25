@@ -1,6 +1,7 @@
 ---
-description: Версию конфигурации 1С поднимает только релиз-менеджер при сборке релиза
-alwaysApply: true
+description: Версию конфигурации 1С поднимает только релиз-менеджер. Читать при правках Configuration.xml и перед push продуктовой ветки.
+alwaysApply: false
+globs: "**/Configuration.xml,repos/conf-main/**,repos/extensions/**,repos/DEV-*/**"
 ---
 
 # Версия конфигурации — только релиз-менеджер

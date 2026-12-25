@@ -13,3 +13,4 @@ alwaysApply: true
 - Исключение: короткий read-only разбор на этом ПК, пока пользователь здесь.
 - Настройка worker: `docs/setup/cursor-my-machines-worker.md`.
 - Флоу, skills, скрипты и правила на ноутбуке и на TB-PC берутся из `origin/main` репозитория `CFG_Development` скриптом `tools/scripts/update-cfg-development-shell.ps1` (старт задачи и раз в сутки). Яндекс.Диск для этой передачи не использовать: только большие файлы или явный запрос (`docs/setup/yandex-disk.md`). `D:\Dev Projects\TB` — корень worker на контуре, не путь ноутбука.
+- Перед правками продуктового репо агент на `TB-PC` читает `.cursor/rules/critical-flow.mdc`. Heartbeat Jenkins после push не будит модель на каждый тик.
