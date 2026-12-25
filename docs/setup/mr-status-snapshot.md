@@ -21,7 +21,7 @@ powershell -NoProfile -File "tools\scripts\snapshot-project-mrs.ps1" `
 | 2 | Есть конфликт, FAILURE, UNSTABLE, ABORTED, failed pipeline или QG ERROR |
 | 1 | Сеть или credentials |
 
-Таблицу перенести в `docs/analysis/<Project>/status.md`. Полный JSON и логи в `status.md` не копировать.
+Таблицу перенести в `docs/analysis/<Project>/status.md`. Полный JSON и логи в `status.md` не копировать. PM не снимает статус пачки руками через GitLab или Jenkins, если скрипт доступен.
 
 ## Мониторинг одного MR
 
@@ -46,4 +46,4 @@ powershell -NoProfile -File "tools\scripts\watch-jenkins-mr.ps1" `
 
 Исполнитель пишет `DEV-XXXXXX/runs/latest.md` через `tools/scripts/write-agent-run.ps1`. Пока жив агент, рядом лежит `active-agent.json`. Второй агент на тот же ключ не стартовать, пока lock не снят или предыдущий агент не признан мёртвым (`-ForceNewAgent`).
 
-PM читает `latest.md` и обновляет `status.md`. Follow-up в длинный оркестратор ради фразы «агент закончил» не слать.
+PM читает `latest.md` и обновляет `status.md`. На вопрос «ну что там?» отвечать по `latest.md` и `active-agent.json`. Follow-up в длинный оркестратор ради фразы «агент закончил» не слать.

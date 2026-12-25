@@ -33,6 +33,9 @@ if (-not $Prompt -and -not $PromptPath) {
 if ($PromptPath) {
     $Prompt = [System.IO.File]::ReadAllText((Resolve-Path -LiteralPath $PromptPath), [System.Text.Encoding]::UTF8)
 }
+if ([string]::IsNullOrWhiteSpace($Prompt)) {
+    throw 'Ready prompt is empty. PM must write DEV-XXXXXX/prompts/<role>.md before launch.'
+}
 
 if (-not $WorkspaceRoot) {
     $WorkspaceRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
@@ -65,6 +68,11 @@ if ($remote.ToLower().EndsWith('.git')) {
 $devKey = $null
 if ($StartingRef -match 'DEV-\d+') { $devKey = $Matches[0] }
 elseif ($Name -match 'DEV-\d+') { $devKey = $Matches[0] }
+elseif ($PromptPath -match 'DEV-\d+') { $devKey = $Matches[0] }
+
+if ($devKey -and -not $PromptPath) {
+    throw "DEV launch requires -PromptPath with a ready task file. Missing branch is OK: the TB-PC developer creates it."
+}
 
 if ($devKey) {
     $runDir = Join-Path $WorkspaceRoot (Join-Path $devKey 'runs')
@@ -82,13 +90,16 @@ $resultHint = if ($devKey) {
 }
 
 $prefix = @(
-    "Worker: $workerName. Workspace: весь каталог TB (мультирепо), не один git.",
-    "Целевой репозиторий: $RepoId ($repoPath).",
+    "Worker: $workerName. Workspace: entire TB catalog (multi-repo), not one git.",
+    "Target repo: $RepoId ($repoPath).",
     "Remote: $remote.",
-    "Ветка / startingRef: $StartingRef.",
-    "Правки только в этом репозитории, если задача не помечена как кросс-репозиторная.",
-    "Не вызывать move_agent_to_root / move_agent_to_cloned_root.",
+    "Branch / startingRef: $StartingRef.",
+    "If the task branch does not exist yet, the TB-PC developer creates it. PM does not create product branches.",
+    "Edit only this repository unless the task is marked cross-repo.",
+    "Do not call move_agent_to_root / move_agent_to_cloned_root.",
     "Keep one live agent per MR.",
+    "Write heavy logs to files under the DEV key. Chat gets SHA, build number, failed tests, and path.",
+    "Re-push and re-review only after a new SHA.",
     $resultHint,
     ""
 ) -join [Environment]::NewLine

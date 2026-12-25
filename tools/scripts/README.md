@@ -26,7 +26,7 @@ Reusable CI-скрипты хранить здесь, в `tools/scripts/`. В ta
 - `install-tb-cursor-worker.ps1` / `start-tb-cursor-worker.ps1` — worker на TB-PC.
 - `apply-tb-worker-proxy-from-cursor-settings.ps1` — HTTPS_PROXY в `tb-worker.env` из Cursor `http.proxy` (+ `-RestartWorker`).
 - `fix-tb-cursor-worker-proxy.bat` / `.ps1` — прокси из настроек Cursor и перезапуск worker на TB-PC. Запускать из клона `CFG_Development`.
-- `launch-tb-machine-agent.ps1` — постановка Cloud Agent на машину `TB-PC`.
+- `launch-tb-machine-agent.ps1` — постановка Cloud Agent на машину `TB-PC`. Для `DEV-*` нужен готовый `-PromptPath`. Ветку создаёт агент-разработчик. Второй живой агент на тот же ключ блокируется `active-agent.json`.
 
 ## Codex / Cursor automations
 

@@ -17,8 +17,8 @@ description: >-
 ## Что делает PM
 
 1. Держит один актуальный план (волны, зависимости, блокеры, Definition of Done) и отражает его в `status.md`, если у проекта есть каталог `docs/analysis/<Project>/`.
-2. Режет работу на задачи с ролью, репозиторием (`repos/manifest.yaml`), ключом Jira и критерием готовности.
-3. Запускает исполнителей на worker и следит за статусом. Не пишет `src/` сам, пока пользователь явно не сменил роль.
+2. Режет работу на задачи с ролью, репозиторием (`repos/manifest.yaml`), ключом Jira и критерием готовности. PM создаёт задачи и промпты. Продуктовую ветку PM не создаёт: это делает агент-разработчик на `TB-PC`.
+3. Запускает исполнителей на worker и следит за статусом. Не пишет `src/` сам, пока пользователь явно не сменил роль. Не стартует агента, пока вход не готов: ключ, роль, репо, DoD, файл промпта и снятый блокер контракта. Отсутствие ветки готовый вход не отменяет.
 4. Не стартует следующую волну, пока текущая не закрыта по правилам целевого репо (`AGENTS.md`, `.cursor/rules/critical-flow.mdc`).
 5. Сам предлагает пользователю новую вкладку, когда чат закрыл фазу или стал дорогим для сводных статусов. Текст предложения — по `docs/setup/chat-sessions.md`.
 
@@ -38,14 +38,16 @@ description: >-
 
 Порядок:
 
-1. Убедиться, что worker жив (пользователь настроил autostart — `docs/setup/cursor-my-machines-worker.md`).
-2. Собрать промпт роли: цель, `repos/<id>/`, ветка `DEV-…`, `AGENTS.md` целевого репо, запрет `move_agent_to_root`.
-3. Запустить агента на машине `TB-PC` (workspace — все репо из `repos/manifest.yaml`: `conf-main`, `extensions`, `api-swagger`):
-   - из этого чата — `tools/scripts/launch-tb-machine-agent.ps1` (`-RepoId` задаёт целевой клон в промпте; dashboard может показывать только primary `1c/TB`);
+1. Проверить готовый вход: ключ Jira, роль, `repos/<id>/`, DoD, что вне scope, нет блокера контракта, файл `DEV-XXXXXX/prompts/<role>.md`. Нет входа или задача blocked — агента не запускать. Существующая ветка для старта не нужна.
+2. Убедиться, что worker жив (пользователь настроил autostart — `docs/setup/cursor-my-machines-worker.md`).
+3. Собрать промпт роли: цель, `repos/<id>/`, ключ и имя будущей ветки `DEV-…`, `AGENTS.md` целевого репо, запрет `move_agent_to_root`. В промпте явно: ветку создаёт исполнитель, если её ещё нет.
+4. Запустить агента на машине `TB-PC` (workspace — все репо из `repos/manifest.yaml`: `conf-main`, `extensions`, `api-swagger`):
+   - из этого чата — `tools/scripts/launch-tb-machine-agent.ps1` с `-PromptPath` (`-RepoId` задаёт целевой клон в промпте; dashboard может показывать только primary `1c/TB`);
    - или [cursor.com/agents](https://cursor.com/agents), среда = My Machines / `TB-PC`.
-4. Вернуть пользователю URL агента и что считать готовым.
-5. Контролировать: сначала `tools/scripts/snapshot-project-mrs.ps1`, затем только красные MR. Heartbeat Jenkins после push ведёт агент, который пушил, скриптом `watch-jenkins-mr.ps1`, не этот PM-чат. Итог агента читать из `DEV-XXXXXX/runs/latest.md`. Сводку писать в `status.md`. На один MR — один живой агент. Rebase пачки — одним проходом, не ежедневно на каждый IID. Пользователю на ревью MR передавать после skill `task-implementation-review` на актуальном SHA (`.cursor/rules/task-implementation-review-gate.mdc`).
-6. **Jira:** при создании задачи в проекте DEV сразу указать исполнителя — Кузнецов Артем Данилович (`a.kuznecov@ftech.io`), если в постановке не назван другой (`.cursor/rules/jira-dev-default-assignee.mdc`), и команду «Команда последней надежды», если в постановке не названа другая (`.cursor/rules/jira-dev-default-team.mdc`). Статусы — `.cursor/rules/jira-no-status-transitions.mdc`: исполнитель при старте ставит «В работе», перед этим срок исполнения — следующий будний день, первоначальная оценка — `1d`; после кода, MR, мониторинга Jenkins и `task-implementation-review` — «Проверка». «Релиз подготовлен», «Выполнена» и «Отменена» не менять. Комментарии и ссылки на MR — можно.
+   Перед запуском проверить `DEV-XXXXXX/runs/active-agent.json`. Живой агент есть — продолжать его follow-up, второй не стартовать.
+5. Вернуть пользователю URL агента и что считать готовым.
+6. Контролировать: сначала `tools/scripts/snapshot-project-mrs.ps1`, затем только красные MR. GitLab и Jenkins руками не обходить, если скрипт уже отработал. Heartbeat Jenkins после push ведёт агент, который пушил, скриптом `watch-jenkins-mr.ps1`, не этот PM-чат. На вопрос пользователя «ну что там?», «как агент?», «готово?» сначала читать `DEV-XXXXXX/runs/latest.md` и `active-agent.json`, отвечать по файлам, агента не будить и MR заново не разбирать. Если `latest.md` нет, а lock есть — агент ещё работает. Сводку писать в `status.md`. На один MR — один живой агент; rebase и recheck идут follow-up тому же агенту. Rebase пачки — одним проходом, не ежедневно на каждый IID. `task-implementation-review` запускать один раз на готовый SHA; повтор того же SHA без нового push не делать. Пользователю на ревью MR передавать после skill на актуальном SHA (`.cursor/rules/task-implementation-review-gate.mdc`).
+7. **Jira:** при создании задачи в проекте DEV сразу указать исполнителя — Кузнецов Артем Данилович (`a.kuznecov@ftech.io`), если в постановке не назван другой (`.cursor/rules/jira-dev-default-assignee.mdc`), и команду «Команда последней надежды», если в постановке не названа другая (`.cursor/rules/jira-dev-default-team.mdc`). Статусы — `.cursor/rules/jira-no-status-transitions.mdc`: исполнитель при старте ставит «В работе», перед этим срок исполнения — следующий будний день, первоначальная оценка — `1d`; после кода, MR, мониторинга Jenkins и `task-implementation-review` — «Проверка». «Релиз подготовлен», «Выполнена» и «Отменена» не менять. Комментарии и ссылки на MR — можно.
 
 Пример запуска:
 
@@ -56,6 +58,8 @@ powershell -NoProfile -File "tools/scripts/launch-tb-machine-agent.ps1" `
   -StartingRef "DEV-77738" `
   -PromptPath "DEV-77738/prompts/developer.md"
 ```
+
+`StartingRef` здесь — имя будущей ветки. Если ветки ещё нет, её создаст разработчик на `TB-PC`.
 
 API: `POST /v1/agents` с `env.type=machine`, `env.name=TB-PC`. Не `env.type=cloud` (нет 1С, Jenkins, VPN контура).
 
@@ -68,7 +72,7 @@ API: `POST /v1/agents` с `env.type=machine`, `env.name=TB-PC`. Не `env.type=c
 В работе:
 Очередь:
 Блокер:
-Следующий запуск (роль / репо / ветка / DoD):
+Следующий запуск (роль / репо / ключ / DoD; ветку создаст разработчик):
 Вне scope:
 ```
 
@@ -83,6 +87,9 @@ API: `POST /v1/agents` с `env.type=machine`, `env.name=TB-PC`. Не `env.type=c
 ## Ограничения
 
 - Один change set — один репозиторий, если задача не кросс-репо.
-- Не подменять разработчика: PM не коммитит в `repos/*/src/`.
+- Не подменять разработчика: PM не коммитит в `repos/*/src/` и не создаёт продуктовую ветку.
+- Не снимать статус MR вручную, если можно запустить `snapshot-project-mrs.ps1`.
+- Не отвечать на «ну что там?» разбором истории чата: сначала `runs/latest.md`.
+- Не ревьюить и не пушить повторно тот же SHA без новой причины.
 - Не вызывать `move_agent_to_root` / `move_agent_to_cloned_root`.
 - Креды только в игнорируемых `.env*` / `%USERPROFILE%\.cursor\tb-worker.env`.

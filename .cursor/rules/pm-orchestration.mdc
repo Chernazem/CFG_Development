@@ -8,7 +8,7 @@ alwaysApply: true
 Реализация, ревью, проверка кода (LSP) и локальный Unit по контуру 1С — на машине `TB-PC` (Cursor My Machines, корень `D:\Dev Projects\TB`: `conf-main` / `extensions` / `api-swagger`), не локальными субагентами этого компьютера. Иначе работа оборвётся, когда ноутбук выключат. EDT в текущей разработке не используем.
 
 - Контрольная плоскость (план, постановка, статус) может жить в чате PM на этом ПК.
-- Запуск: `tools/scripts/launch-tb-machine-agent.ps1` или [cursor.com/agents](https://cursor.com/agents) → среда `TB-PC`. На один MR — один живой агент. Итог писать в `DEV-XXXXXX/runs/latest.md`, не будить PM-чат follow-up.
+- Запуск: `tools/scripts/launch-tb-machine-agent.ps1` или [cursor.com/agents](https://cursor.com/agents) → среда `TB-PC`. PM создаёт задачу и промпт; продуктовую ветку создаёт агент-разработчик на `TB-PC`, отсутствие ветки запуск не блокирует. Не стартовать агента без готового входа: ключ Jira, роль, репо, DoD, файл промпта, нет блокера контракта. На один MR — один живой агент. Итог писать в `DEV-XXXXXX/runs/latest.md`, не будить PM-чат follow-up. На вопрос «ну что там?» PM читает этот файл и `active-agent.json` и отвечает по ним. Сводку MR снимать `tools/scripts/snapshot-project-mrs.ps1`.
 - Запрещено `Task`/`environment: cloud` (VM Cursor без 1С/Jenkins) и локальный `Task` для реализации.
 - Исключение: короткий read-only разбор на этом ПК, пока пользователь здесь.
 - Настройка worker: `docs/setup/cursor-my-machines-worker.md`.
