@@ -40,6 +40,7 @@ Runbook'и LSP, Unit, Jenkins и сети — в [`docs/setup/`](docs/setup/). �
 - Секреты только в `.env`, `.env.*`, `secrets/`, `credentials.*` корня workspace. В правила, логи и MR их не копировать.
 - Локальные тестовые EPF не коммитить в product git (`conf-main` / `extensions`): только `artifacts/exchange` или тестовое расширение — `.cursor/rules/no-local-epf-in-product-repos.mdc`, `docs/setup/local-test-epf.md`.
 - Продуктовый MR передавать пользователю на ревью только после skill `task-implementation-review` на актуальном SHA (`.cursor/rules/task-implementation-review-gate.mdc`).
+- Отставание tip MR от `main` не более 3 суток не блокирует передачу на ревью, если упавшие тесты есть в падениях сборок `main`, завершённых до начала отставания (`.cursor/rules/mr-review-handoff-lag.mdc`).
 
 ## Приоритет правил
 
