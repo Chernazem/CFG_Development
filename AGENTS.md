@@ -24,7 +24,7 @@ Always-apply держит только индекс. Полные чеклист
 | Ревьюер | `task-implementation-review`, `1c-reviewer` | Перед передачей MR пользователю — полный skill `task-implementation-review` |
 | Тестировщик | `1c-tester` | `repos/<id>/tests/` |
 
-Каталог `cf-*` / `db-*` / `form-*` вызывать по имени. Большой проект вести короткими чатами: статус в `docs/analysis/<Project>/status.md`, смена вкладки — `.cursor/rules/chat-sessions.mdc`.
+Каталог `cf-*` / `db-*` / `form-*` вызывать по имени. Большой проект вести короткими чатами: статус в `docs/analysis/<Project>/status.md`, смена вкладки — `.cursor/rules/chat-sessions.mdc`. Срез пачки MR — `tools/scripts/snapshot-project-mrs.ps1`.
 
 ## Границы
 

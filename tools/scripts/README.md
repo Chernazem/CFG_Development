@@ -13,6 +13,9 @@ Reusable CI-скрипты хранить здесь, в `tools/scripts/`. В ta
 ## Оболочка CFG_Development
 
 - `update-cfg-development-shell.ps1` — `git fetch` и fast-forward корня workspace на `origin/main`. Запуск в старте задачи и раз в сутки на каждой машине. Канон: `docs/setup/shell-sync.md`.
+- `snapshot-project-mrs.ps1` — срез открытых MR по ключам DEV: SHA, pipeline, Jenkins, QG, конфликт. Канон: `docs/setup/mr-status-snapshot.md`.
+- `watch-jenkins-mr.ps1` — poll одного `MR-<iid>` до terminal result без вызова модели.
+- `write-agent-run.ps1` — короткий итог запуска TB-PC в `DEV-XXXXXX/runs/latest.md`.
 
 ## Яндекс.Диск
 

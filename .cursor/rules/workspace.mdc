@@ -10,7 +10,7 @@ alwaysApply: true
 ## Всегда
 - Оболочка: `tools/scripts/update-cfg-development-shell.ps1` в старте задачи и раз в сутки (`docs/setup/shell-sync.md`).
 - Роли и маршрутизация: корневой `AGENTS.md`.
-- Большой проект: `docs/analysis/<Project>/status.md` и `.cursor/rules/chat-sessions.mdc`.
+- Большой проект: `docs/analysis/<Project>/status.md` и `.cursor/rules/chat-sessions.mdc`. Срез MR — `tools/scripts/snapshot-project-mrs.ps1`.
 - Реализация 1С только на `TB-PC`: `.cursor/rules/pm-orchestration.mdc`.
 - Чат не переносить в worktree: `.cursor/rules/keep-agent-in-workspace.mdc`.
 - Правки `.cursor/rules/` и `.cursor/skills/` сразу commit и push в `origin/main`.

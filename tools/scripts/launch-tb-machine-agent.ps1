@@ -17,7 +17,8 @@ param(
     [string]$WorkspaceRoot = '',
     [string]$Model = 'default',
     [switch]$WorkOnCurrentBranch,
-    [switch]$BindRepo
+    [switch]$BindRepo,
+    [switch]$ForceNewAgent
 )
 
 $ErrorActionPreference = 'Stop'
@@ -61,6 +62,25 @@ if ($remote.ToLower().EndsWith('.git')) {
     $remote = $remote.Substring(0, $remote.Length - 4)
 }
 
+$devKey = $null
+if ($StartingRef -match 'DEV-\d+') { $devKey = $Matches[0] }
+elseif ($Name -match 'DEV-\d+') { $devKey = $Matches[0] }
+
+if ($devKey) {
+    $runDir = Join-Path $WorkspaceRoot (Join-Path $devKey 'runs')
+    $lockPath = Join-Path $runDir 'active-agent.json'
+    if ((Test-Path -LiteralPath $lockPath) -and -not $ForceNewAgent) {
+        $lock = Get-Content -LiteralPath $lockPath -Raw -Encoding UTF8
+        throw "Active agent lock exists for $devKey. Read $lockPath and do not start a second agent unless the previous one is dead. Lock: $lock"
+    }
+}
+
+$resultHint = if ($devKey) {
+    "Write the run result to $devKey/runs/latest.md via tools/scripts/write-agent-run.ps1. Do not wake the PM chat with a follow-up."
+} else {
+    "Write the run result to a task file. Do not wake the PM chat with a follow-up."
+}
+
 $prefix = @(
     "Worker: $workerName. Workspace: весь каталог TB (мультирепо), не один git.",
     "Целевой репозиторий: $RepoId ($repoPath).",
@@ -68,6 +88,8 @@ $prefix = @(
     "Ветка / startingRef: $StartingRef.",
     "Правки только в этом репозитории, если задача не помечена как кросс-репозиторная.",
     "Не вызывать move_agent_to_root / move_agent_to_cloned_root.",
+    "Keep one live agent per MR.",
+    $resultHint,
     ""
 ) -join [Environment]::NewLine
 
@@ -108,6 +130,29 @@ if ($proxyUrl) {
 try {
     $out = & curl.exe @curlArgs
     if ($LASTEXITCODE -ne 0) { throw "curl exit $LASTEXITCODE : $out" }
+    if ($devKey) {
+        $runDir = Join-Path $WorkspaceRoot (Join-Path $devKey 'runs')
+        New-Item -ItemType Directory -Force -Path $runDir | Out-Null
+        $lockPath = Join-Path $runDir 'active-agent.json'
+        $agentUrl = ''
+        try {
+            $parsed = $out | ConvertFrom-Json
+            if ($parsed.id) { $agentUrl = "https://cursor.com/agents/$($parsed.id)" }
+            elseif ($parsed.agent -and $parsed.agent.id) { $agentUrl = "https://cursor.com/agents/$($parsed.agent.id)" }
+        } catch {
+            $agentUrl = ''
+        }
+        $lock = [ordered]@{
+            key = $devKey
+            name = $Name
+            startedAt = (Get-Date).ToString('o')
+            agentUrl = $agentUrl
+            repoId = $RepoId
+            startingRef = $StartingRef
+        }
+        $utf8NoBomLock = New-Object System.Text.UTF8Encoding $false
+        [System.IO.File]::WriteAllText($lockPath, ($lock | ConvertTo-Json -Depth 4), $utf8NoBomLock)
+    }
     $out
 } finally {
     Remove-Item -LiteralPath $payloadPath -ErrorAction SilentlyContinue
